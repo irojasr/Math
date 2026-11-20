@@ -1,3 +1,5 @@
+% !TeX root = ../chapter09-standalone.tex
+
 \chapter[Localization and Toric Riemann--Roch]
 {Localization and Toric\\ Riemann--Roch}
 \label{chap:localization-toric-rr}
@@ -102,6 +104,31 @@ phenomenon in every dimension can be localized at the fixed points and,
 for ample divisors, read as lattice-point counting.
 \end{surfacelaboratory}
 
+% --------------------------------------------------------------------------
+% INLINE ANNOTATION TEMPLATE (commented; nothing is printed)
+% --------------------------------------------------------------------------
+% Highlight a passage with \hlblue{...}, \hlgreen{...}, or \hlpink{...}.
+% Inline mathematics inside a highlight should use \(...\).  To connect a
+% highlighted passage to a note, append
+%   \passagemark\label{passage:descriptive-name}
+% and place a box immediately after the passage, for example:
+%
+% \begin{ptcb}
+% \begin{Qn}
+% Write the question here; passage \ref{passage:descriptive-name} is the
+% corresponding point in the course text.
+% \end{Qn}
+% \tcbline
+% \begin{Ex}
+% Work out the clarifying example here.
+% \end{Ex}
+% \end{ptcb}
+%
+% Numbered note environments Th, Prop, Lem, Cor, Def, Ex, Ej, and Rmk use
+% the independent labels N1, N2, ...; Qn and the nonum-* variants are
+% unnumbered.  These do not alter the chapter's theorem counter.
+% --------------------------------------------------------------------------
+
 \section{Chern characters, Todd classes, and Riemann--Roch}
 \label{sec:chern-todd-hrr}
 \index{Chern class}
@@ -170,6 +197,16 @@ T_{X_\Sigma}
 It is the dual of Cox--Little--Schenck, Theorem~8.1.6. We need only
 this consequence of the sequence here.
 
+\begin{ptcb}
+  Recall the Euler sequence on projective space:
+  \[
+    0\longrightarrow\cO_{\PP^n}
+    \longrightarrow\cO_{\PP^n}(1)^{\oplus(n+1)}
+    \longrightarrow T_{\PP^n}\longrightarrow 0.
+  \]
+  The preceding toric sequence is its natural analogue.
+\end{ptcb}
+
 The trivial bundle on the left has total Chern class \(1\), so the
 Whitney formula immediately makes the Chern classes combinatorial.
 
@@ -218,6 +255,36 @@ cone, and is zero otherwise. Thus every maximal cone contributes one
 copy of \([\mathrm{pt}]\).
 \end{proof}
 
+\begin{ptcb}
+  The actual proof is as follows:\par
+  Applying Whitney product to the sequence in question we get
+  \[
+    c\left(\bigoplus_{\rho\in\Sigma(1)}
+      \cO_{X_\Sigma}(D_\rho)\right)
+    =c\left(\cO_{X_\Sigma}^{\,r-n}\right)c(T_{X_\Sigma}).
+  \]
+  Since the trivial bundle has total Chern class \(1\), this becomes
+  \[
+    c(T_{X_\Sigma})
+    =\prod_{\rho\in\Sigma(1)}c\bigl(\cO_{X_\Sigma}(D_\rho)\bigr)
+    =\prod_{\rho\in\Sigma(1)}\bigl(1+[D_\rho]\bigr),
+  \]
+  giving the desired result. Recall the expansion
+  \[
+    \prod_i(1+t x_i)=\sum_k e_k(x_1,\ldots,x_r)t^k.
+  \]
+  Hence
+  \[
+    c_1(T_X)=e_1([D_\rho])
+    =\sum_{\rho\in\Sigma(1)}[D_\rho]=[-K_X].
+  \]
+  In top degree, the elementary symmetric function is the product of all entries:
+  \[
+    c_n(T_X)
+    =\prod_{\rho}[D_\rho].ASK
+  \]
+\end{ptcb}
+
 The last statement reconnects immediately with Chapter~8:
 \[
 \int_X c_n(T_X)
@@ -226,6 +293,13 @@ The last statement reconnects immediately with Chapter~8:
 =
 \chi_{\mathrm{top}}(X).
 \]
+
+\begin{ptcb}
+  Indeed, recall Chern-Gauss-Bonnet:
+  \[
+  \int_M c_{\text{top}}(T_X)=\chi(X)
+  \]
+\end{ptcb}
 The topological Euler characteristic counted fixed points. The
 holomorphic Euler characteristics we want next require a different
 combination of the same Chern data.
@@ -257,6 +331,16 @@ The apparent infinite series is actually finite on an
 \ch\bigl(\mathcal O_X(D)\bigr)=e^{[D]}.
 }
 \]
+
+\begin{ptcb}
+  Since \([D]\in H^2(X;\QQ)\), the exponential truncates after its
+  \(n\)-th power on an \(n\)-dimensional variety:
+  \[
+    e^{[D]}=1+[D]+\frac{[D]^2}{2!}+\cdots+\frac{[D]^n}{n!},
+  \]
+  because \([D]^{n+1}=0\).
+\end{ptcb}
+
 The exponential is exactly the right operation because tensor product
 of line bundles becomes multiplication:
 \[
@@ -264,6 +348,34 @@ of line bundles becomes multiplication:
 =
 \ch(L_1)\ch(L_2).
 \]
+
+\begin{ptcb}
+  Let's recall an important lemma:
+  \begin{lemma}[(Analogue of) Hartshorne, II.6.13(b)]
+  \label{lem:tensor-product-divisor-line-bundles}
+    For Cartier divisors \(D_1,D_2\) on \(X\), there is a canonical
+    isomorphism
+    \[
+      \cO_X(D_1)\otimes_{\cO_X}\cO_X(D_2)
+      \simeq \cO_X(D_1+D_2),
+    \]
+    locally sending
+    \(\frac{1}{f}\otimes\frac{1}{g}\mapsto\frac{1}{fg}\).
+  \end{lemma}
+
+  Based on this, we have
+  \[
+    \ch\bigl(\cO_X(D_1)\otimes_{\cO_X}\cO_X(D_2)\bigr)
+    =\ch\bigl(\cO_X(D_1)\bigr)\ch\bigl(\cO_X(D_2)\bigr)
+    =e^{[D_1]}e^{[D_2]},
+  \]
+  but on the other hand because of the lemma
+  \[
+    \ch\bigl(\cO_X(D_1)\otimes_{\cO_X}\cO_X(D_2)\bigr)
+    =\ch\bigl(\cO_X(D_1+D_2)\bigr)
+    =e^{[D_1+D_2]}.
+  \]
+\end{ptcb}
 
 \begin{remark}
 The denominators are the first reason rational cohomology naturally
@@ -279,7 +391,17 @@ c(T_X)=\prod_{i=1}^n(1+\xi_i).
 \]
 The symbols \(\xi_i\) are called the \emph{Chern roots}. The splitting
 principle allows us to calculate with them as though the tangent bundle
-were a sum of line bundles. Define
+were a sum of line bundles. 
+
+\begin{ptcb}
+  Again, via the elementary symmetric polynomials generating function we have that 
+  \[
+    c_i(T_X)=e_i(\underline{\xi}).
+  \]
+  However notice very quickly, in the context of proposition \ref{prop:toric-total-chern-class}, we might be tempted to think that the \([D\rho]\)'s are the Chern roots of \(X_\Sigma\). However there is one more \([D_\rho]\) than \(\dim X_{\Sigma}\). So, even if they look simiilar, those are not the Chern roots.
+\end{ptcb}
+
+Define
 \[
 Q(x)
 :=
@@ -288,6 +410,10 @@ Q(x)
 1+\frac{x}{2}+\frac{x^2}{12}
 -\frac{x^4}{720}+\cdots.
 \]
+
+\begin{ptcb}
+  Recall that Bernoulli numbers \(B_n\) have \(x/(e^x-1)\) as their exponential generating function. Thus, \((-1)^nB_n\) has \(x/(1-e^{-x})\) as its exponential generating function.
+\end{ptcb}
 
 \begin{definition}[Todd class]
 \label{def:todd-class}
@@ -313,6 +439,15 @@ The first terms, written without Chern roots, are
 \]
 As always, only terms through degree \(2\dim X\) matter.
 
+\begin{ptcb}
+  In order to get the expansion for the Todd class we multiply terms involving Chern roots and use symmetric function identities.
+  \begin{align*}
+    \mathrm{Td}(X)&=\prod_{i}\left(1+\frac{\xi_i}{2}+\frac{\xi_i^2}{12}-\frac{\xi^4}{720}+\dots\right)\\
+    &=1+\frac12e_1(\underline{\xi})+\left(\frac{1}{12}p_2(\underline{\xi})+\frac14e_2(\underline{\xi})\right)+\left(\frac{1}{24}m_{(2,1)}(\underline{\xi})+\frac{3}{8}e_3(\underline{\xi})\right)+\dots\\
+    &=1+\frac12e_1(\underline{\xi})+\frac{1}{12}(e_1^2(\underline{\xi})+e_2(\underline{\xi}))+\left(\frac{1}{24}m_{(2,1)}(\underline{\xi})+\frac{3}{8}e_3(\underline{\xi})\right)+\dots
+  \end{align*}
+\end{ptcb}
+
 For a toric variety the formal Chern roots can disappear entirely.
 
 \begin{theorem}[The toric Todd class]
@@ -333,6 +468,10 @@ The right-hand side is interpreted through the power series
 \noindent
 \textit{Reference.}
 This is Cox--Little--Schenck, Theorem~13.1.6.
+
+\begin{ptcb}
+  This theorem seems to be obvious if we were to think that the \([D_\rho]\)'s were the Chern roots. But they are not! 
+\end{ptcb}
 
 \begin{proof}[Conceptual proof sketch]
 Characteristic classes defined by a power series are multiplicative
@@ -398,6 +537,25 @@ The general HRR formula is equation~(13.0.1) in
 Cox--Little--Schenck. The line-bundle statement for smooth complete
 toric varieties is their Theorem~13.3.8, obtained from equivariant
 Riemann--Roch by taking the nonequivariant limit.
+
+\begin{ptcb}
+  Let's just make a quick recall of the usual Riemann-Roch. The formula states that for a line bundle \(L\xrightarrow{d:1} X\) on genus \(g\) Riemann surface we have
+  \[
+    h^0(L)-h^1(L)=d+1-g.
+  \]
+  HRR in this case tells us that
+  \[
+  \begin{cases}
+    \chi(X,L)=(-1)^1h^1(X,L)+(-1)^0h^0(X,L),\\
+    \int_X\ch(L)\mathrm{Td}(X)=\int_X(1+c_1(L))(1+c_1(T_x)/2).
+  \end{cases}
+  \]
+  Multiplying, the terms that survive inside the integral are the ones of codimension 1. We have then 
+  \[
+  \int_Xc_1(L)+\frac12\int_Xc_1(T_X)=d+\frac{1}{2}\chi(X)=d+\frac12(2-2g)=d+1-g.
+  \]
+  In this fashion, HRR recovers the usual RR formula.
+\end{ptcb}
 
 \begin{proof}[Conceptual proof sketch]
 We will not reproduce the general proof of Riemann--Roch. Its message
@@ -475,7 +633,30 @@ For \(d=-2\), however,
 \(\chi(\mathcal O(-2))=-1\): the negative sign records a nonzero
 \(H^1\), not a negative-dimensional space of sections.
 
+\begin{ptcb}
+  Manually, we'd like to calculate \(\chi(\PP^1,\cO(d))\). This is via classical HRR:
+  \[
+    \chi(\PP^1,\cO(d))=\int_{\PP^1}\ch(\cO(d))\mathrm{Td}(X)
+  \]
+  and the quantities in question are 
+  \[
+  \begin{cases}
+    \exp(c_1(\cO(d)))=1+c_1(\cO(d))+\frac{c_1(\cO(d))}{2}+\dots\\
+    \mathrm{Td}(\PP^1)=1+\frac{1}{2}c_1(T_{\PP^1})+\dots
+  \end{cases}
+  \]
+  Recall very importantly that the top Chern class of a bundle is the class of a divisor of a section. In this case, sections of \(cO(d)\) are degree \(d\) homogenous polynomials which (generically) have \(d\) zeroes at (different points). So 
+  \[
+    c_1(\cO(d))=d[\mathrm{pt}],\quad c_1(T_{\PP^1})=c_1(\cO(2))=2[\mathrm{pt}].
+  \]
+  In this fashion, these are the only terms that survive the product.
+  We have
+  \[
+    \chi=\int_{\PP^1}(1+d[\mathrm{pt}])(1+(2[\mathrm{pt}])/2)=\int_{\PP^1}d[\mathrm{pt}]+[\mathrm{pt}]=d+1.
+  \]
+\end{ptcb}
 \subsection{Surfaces: Riemann--Roch becomes intersection theory}
+\label{subsec:surface-riemann-roch}
 
 Let \(X\) be a smooth complete surface. Since \(c_1(T_X)=-K_X\),
 \[
@@ -528,8 +709,43 @@ the beginning of the chapter:
 The surface calculation is Cox--Little--Schenck,
 Example~13.1.7 and Exercise~13.1.2; see their equation~(13.1.7).
 
+\begin{ptcb}
+  \textbf{A line on a quartic K3 surface.}(ATTENZIONE)
+  The Fermat quartic
+  \(X=V(x_0^4+x_1^4+x_2^4+x_3^4)\subseteq\PP^3\) is smooth, since
+  its partial derivatives have no common zero in \(\PP^3\).
+  Adjunction gives \(\cO_X(K_X)\simeq\cO_X(4-4)=\cO_X\).
+  The hypersurface sequence
+  \[
+    0\longrightarrow\cO_{\PP^3}(-4)
+    \longrightarrow\cO_{\PP^3}
+    \longrightarrow\cO_X\longrightarrow0
+  \]
+  gives \(h^0(X,\cO_X)=1\) and \(h^1(X,\cO_X)=0\) by the
+  cohomology of line bundles on \(\PP^3\). Thus \(X\) is a K3 surface.
+  Serre duality then gives \(h^2(X,\cO_X)=1\), so \(\chi(X,\cO_X)=2\).
+
+  Choose \(\zeta\in\CC\) with \(\zeta^4=-1\). The line
+  \[
+    D=V(x_0-\zeta x_1,\,x_2-\zeta x_3)
+  \]
+  lies on \(X\), since the fourth powers cancel in pairs. It is a
+  divisor on \(X\). Applying adjunction to \(D\simeq\PP^1\) gives
+  \[
+    -2=\deg K_D=(K_X+D)\cdot D=D^2.
+  \]
+  Surface Riemann--Roch now gives
+  \[
+    \chi(X,\cO_X(D))
+    =\chi(X,\cO_X)+\tfrac12D\cdot(D-K_X)
+    =2+\tfrac12(-2)=1.
+  \]
+\end{ptcb}
+
 \subsection{A triangle already knows Riemann--Roch}
 
+We return to the toric setting and compute the characteristic classes
+from Section~\ref{subsec:surface-riemann-roch} directly in cohomology.
 Take \(X=\PP^2\) and let \(H\) be the hyperplane class. We know
 \[
 H^*(\PP^2;\ZZ)
@@ -573,6 +789,60 @@ the number of lattice points in the degree-\(d\) triangle. At the
 moment this is a familiar coincidence: monomials of degree \(d\)
 already explain the same count. By the end of the chapter, it will be
 the model for a general toric Riemann--Roch principle.
+
+\begin{ptcb}
+  \textbf{A conic in \(\PP^2\).} Let
+  \[
+  X=\PP^2,\quad D=V(xz-y^2),\quad\text{and}\quad L=\cO_X(D)
+  \]
+  We'd like to calculate \(\chi(X,L)\) in this case. If you can do this example, you can manage with the general case!\par
+  Via HRR, this is 
+  \[
+    \chi(X,L)=\int_X \ch(\cO_{X}(D))\operatorname{Td}(X).
+  \]
+  To find \(c_1(\cO_X(D))\), we realize that the equation of \(D\) has degree two. In this fashion, 
+  \[L\simeq\cO(2)\Longrightarrow c_1(L)=[D]=2H,
+  \]
+  where \(H\) is the class of a line.\par
+  For the tangent, we look at \(\PP^2\)'s Euler sequence:
+  \[
+  0\longrightarrow\cO\longrightarrow\cO(1)^{\oplus3}\longrightarrow T_{\PP^2}\longrightarrow0.
+  \]
+  This gives \(c(T_X)=(1+H)^3\), so that \(c_1=3H\) and \(c_2=3H^2\).
+  Since \(H^3=0\), we have
+  \[
+    \begin{aligned}
+      \ch(L) &= e^{2H}=1+2H+2H^2,\\
+      \operatorname{Td}(X)
+        &= 1+\tfrac12 c_1(T_{\PP^2})+\tfrac1{12}(c_1(T_{\PP^2})^2+c_2(T_{\PP^2}))
+         = 1+\tfrac32 H+H^2.
+    \end{aligned}
+  \]
+    Plugging this into the integral and taking only the terms with codimension 2 we get 
+  \[
+    \chi(X,L)=\int_X (1+2H+2H^2)(1+3H/2+H^2)=\int_X H^2+3H^2+2H^2=6.
+  \]
+
+  The six lattice points of \(2\Delta_2\) index the monomial basis
+  of \(H^0(X,L)\). In degree \(d\), the point \((a,b)\)
+  corresponds to \(x^a y^b z^{d-a-b}\).
+  \begin{center}
+    \begin{tikzpicture}[x=1.05cm,y=1.05cm]
+      \fill[DictionaryBlue!8] (0,0) -- (2,0) -- (0,2) -- cycle;
+      \draw[DictionaryBlue!30] (0,1) -- (1,1) -- (1,0);
+      \draw[DictionaryBlue,polytope] (0,0) -- (2,0) -- (0,2) -- cycle;
+      \draw[->] (2,0) -- (2.55,0) node[right] {\(a\)};
+      \draw[->] (0,2) -- (0,2.55) node[above] {\(b\)};
+
+      \node[lattice point,DictionaryBlue,label=below left:\(z^2\)] at (0,0) {};
+      \node[lattice point,DictionaryBlue,label=below:\(xz\)] at (1,0) {};
+      \node[lattice point,DictionaryBlue,label=below:\(x^2\)] at (2,0) {};
+      \node[lattice point,DictionaryBlue,label=left:\(yz\)] at (0,1) {};
+      \node[lattice point,DictionaryBlue,label=above right:\(xy\)] at (1,1) {};
+      \node[lattice point,DictionaryBlue,label=left:\(y^2\)] at (0,2) {};
+    \end{tikzpicture}
+  \end{center}
+\end{ptcb}
 
 \begin{dictionarytable}
 Section~8.4 turned fan data into a cohomology ring. The present section
@@ -771,6 +1041,50 @@ As \(r\) grows, their cohomology stabilizes in every fixed degree and
 produces the polynomial ring above.
 \end{example}
 
+% Adapted from "Cohomology of a point" in 670/Proyecto GeoDiff/EulerCharConAtiyahBott.tex.
+\begin{ptcb}[unbreakable]
+  \textbf{Equivariant cohomology of a point for \(S^1\).}
+  Start with \(E=\CC^\infty\setminus\{0\}\), where the vectors have
+  finitely many nonzero coordinates. The circle acts freely by scalar
+  multiplication, \(u\cdot(z_i)_i=(uz_i)_i\). Radial normalization
+  \(z\mapsto z/\lVert z\rVert\) gives an \(S^1\)-equivariant deformation
+  retraction onto the contractible sphere \(S^\infty\), so \(E\) is a
+  model for \(ES^1\).
+
+  An orbit in \(E\) is determined by a complex line and a positive
+  norm. On the unit sphere only the line remains, so the Borel
+  construction of the point is
+  \[
+    E\times_{S^1}\{\mathrm{pt}\}=E/S^1
+    \simeq S^\infty/S^1\cong\PP^\infty.
+  \]
+  Consequently
+  \[
+    H_{S^1}^*(\mathrm{pt};\ZZ)
+    \cong H^*(\PP^\infty;\ZZ)\cong\ZZ[t],
+    \qquad \deg t=2.
+  \]
+  With complex coefficients this gives \(\CC[t]\).
+\end{ptcb}
+
+% Adapted from the discrete-group calculation in the same Proyecto GeoDiff example.
+\begin{ptcb}[unbreakable]
+  \textbf{Equivariant cohomology of a point for \(\ZZ\).}
+  The discrete group \(\ZZ\) acts on \(\RR\) by translations,
+  \(n\cdot x=x+n\). The action is free and properly discontinuous
+  and \(\RR\) is contractible, so we can take \(E\ZZ=\RR\).
+  The map \(x\mapsto e^{2\pi i x}\) identifies \(B\ZZ=\RR/\ZZ\)
+  with \(S^1\). Thus
+  \[
+    H_{\ZZ}^*(\mathrm{pt};\ZZ)
+    \cong H^*(S^1;\ZZ)
+    \cong \ZZ[\eta]/(\eta^2),
+    \qquad \deg\eta=1.
+  \]
+  Here \(\eta\) generates \(H^1(S^1;\ZZ)\) and its square vanishes
+  because \(H^2(S^1;\ZZ)=0\).
+\end{ptcb}
+
 \begin{example}[The algebraic torus]
 \label{ex:algebraic-torus-equivariant-point}
 Now let
@@ -783,7 +1097,8 @@ maximal compact torus
 K_N=\Hom_\ZZ(M,S^1)\simeq(S^1)^n.
 \]
 Consequently their classifying spaces have the same homotopy type, and
-taking products of the preceding example gives
+taking products of the circle calculation in
+Example~\ref{ex:bs1-equivariant-point} gives
 \[
 BT_N\simeq BK_N\simeq(\PP^\infty)^n.
 \]
@@ -2409,6 +2724,44 @@ For \(D=aA+bB\), use surface Riemann--Roch to prove
 When \(a,b\geq0\), recover the same number by counting lattice points
 in the rectangle \([0,a]\times[0,b]\).
 
+\begin{ptcb}
+  \textbf{Riemann--Roch on \(\PP^1\times\PP^1\).}
+  Let \(D=aA+bB\) and \(L=\cO_X(D)\simeq\cO_X(a,b)\).
+  Since \(X\) is a smooth complete toric surface, \(\chi(X,\cO_X)=1\).
+  Surface Riemann--Roch gives
+  \[
+    \chi(X,L)=1+\tfrac12\bigl(D^2+D\cdot(-K_X)\bigr).
+  \]
+
+  Each ruling squares to zero, and the two rulings meet in one
+  point. When we expand the products, only the mixed terms survive.
+  \[
+    \begin{aligned}
+      D^2
+        &=a^2A^2+2ab\,A\cdot B+b^2B^2=2ab,\\
+      D\cdot(-K_X)
+        &=(aA+bB)\cdot(2A+2B)=2a+2b.
+    \end{aligned}
+  \]
+  Plugging these into the surface formula gives
+  \[
+    \chi(X,L)
+      =1+\tfrac12(2ab+2a+2b)
+      =1+ab+a+b=(a+1)(b+1).
+  \]
+
+  For \(a,b\geq0\), a lattice point \((i,j)\) in the rectangle
+  corresponds to the monomial of bidegree \((a,b)\)
+  \[
+    (i,j)\longleftrightarrow
+      x_0^{a-i}x_1^i y_0^{b-j}y_1^j,
+    \qquad 0\leq i\leq a,\quad 0\leq j\leq b.
+  \]
+  Here \([x_0:x_1]\) and \([y_0:y_1]\) are the coordinates of the
+  two projective lines. There are \(a+1\) choices of \(i\) and
+  \(b+1\) choices of \(j\), giving the same \((a+1)(b+1)\).
+\end{ptcb}
+
 \item Let \(S,F\in H^2(\mathbb F_r;\ZZ)\) be the section and fiber
 classes from the Chapter~8 challenge, with
 \[
@@ -2426,6 +2779,57 @@ Then compute \(\chi(\mathbb F_r,\mathcal O(aS+bF))\) directly from
 surface Riemann--Roch.  Which part of your answer remembers the
 integer \(r\), even though Chapter~8 showed that the abstract
 cohomology ring remembers only its parity?
+
+\begin{ptcb}
+  \textbf{Riemann--Roch on the Hirzebruch surface \(\mathbb F_r\).}
+  Let \(X=\mathbb F_r\), \(D=aS+bF\), and \(L=\cO_X(D)\).
+  To use the surface formula, we first find \(K_X\) from the boundary.
+  In the ray order of Chapter~8, the two character relations are
+  \(D_1-D_3\sim0\) and \(D_2+rD_3-D_4\sim0\). With the fiber class
+  \(F=[D_1]\) and the section class \(S=[D_2]\), we get
+  \[
+    D_1\sim F,\qquad D_2\sim S,\qquad
+    D_3\sim F,\qquad D_4\sim S+rF.
+  \]
+  The canonical class is the negative of the sum of the boundary
+  classes, so \(K_X\sim -2S-(r+2)F\).
+
+  We can now compute the two intersections. The term involving
+  \(F^2\) vanishes in both products, and \(S^2=-r\) contributes
+  to both.
+  \[
+    \begin{aligned}
+      D^2
+        &=a^2S^2+2ab\,S\cdot F+b^2F^2=-ra^2+2ab,\\
+      D\cdot(-K_X)
+        &=2aS^2+\bigl(a(r+2)+2b\bigr)S\cdot F+b(r+2)F^2\\
+        &=-2ar+a(r+2)+2b=a(2-r)+2b.
+    \end{aligned}
+  \]
+  Since \(\chi(X,\cO_X)=1\), surface Riemann--Roch gives
+  \[
+    \begin{aligned}
+      \chi(X,L)
+        &=1+\tfrac12\bigl(-ra^2+2ab+a(2-r)+2b\bigr)\\
+        &=(a+1)(b+1)-r\,\frac{a(a+1)}{2}.
+    \end{aligned}
+  \]
+  At \(r=0\) we recover the product formula from the preceding
+  exercise.
+
+  The correction \(-r\,a(a+1)/2\) remembers the value of \(r\)
+  for the specified geometric classes \(S\) and \(F\). For instance,
+  at \(a=1\) the correction is \(-r\). To see how this fits with
+  Chapter~8, write \(r=2k+\epsilon\) with \(\epsilon\in\{0,1\}\)
+  and set \(S'=S+kF\). Then
+  \[
+    (S')^2=-\epsilon,\qquad
+    D=aS'+(b-ak)F.
+  \]
+  Expressing the ring in the basis \((S',F)\) leaves only the parity
+  in the relation for \((S')^2\). The coordinates of the chosen
+  divisor can still carry the dependence on \(k\).
+\end{ptcb}
 
 \item Let \(S^1\) act on \(S^3\subset\CC^2\) by scalar
 multiplication.  The action is free.  Use the Borel construction to

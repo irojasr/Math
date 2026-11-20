@@ -9,11 +9,17 @@ Run these commands from `DoctoralNotebook/TD/`. They use the existing
 | Introduction | `make introduction` | `build/introduction-preview.pdf` |
 | Background | `make background` | `build/background-preview.pdf` |
 | Main construction chapter | `make chapter1` | `build/chapter1-preview.pdf` |
+| Invariants and generating function | `make chapter2` | `build/chapter2-preview.pdf` |
 | Remove all generated output, including PDFs | `make clean` | — |
 
 For a complete rebuild before submission, run `make clean` followed by
 `make thesis`. Check `build/td.log`, `build/td.blg`, and the resulting PDF.
 The document's existing metadata and content TODOs still need to be completed.
+The working objectives from the 21 October 2026 advisor meeting are recorded in
+[CHAPTER_PLAN.md](CHAPTER_PLAN.md). The numbered Introduction is followed by
+Background, Pseudostable Maps and Their Virtual Class, and Pseudostable
+Gromov–Witten Invariants. The source files `chapter1.tex` and `chapter2.tex`
+therefore appear as Chapters 3 and 4 in the PDF.
 
 ## How previews work
 
@@ -71,6 +77,7 @@ build/
   td.pdf, td.aux, td.bbl, td.blg, td.log, td.toc, ...
   chapters/*.aux
   introduction-preview.pdf, background-preview.pdf, chapter1-preview.pdf
+  chapter2-preview.pdf
   previews/<chapter>/<chapter>-preview.*
   previews/<chapter>/chapters/*.aux
 ```
@@ -85,6 +92,8 @@ Set an editor's root document to `td.tex` and use latexmk from this directory;
 do not select `chapters/*.tex` as independent documents. Raw `pdflatex` does not
 read `.latexmkrc`, so use the documented targets to keep output out of sources.
 Relative `figures/` paths continue to resolve from the thesis directory.
+When adding a chapter later, add its `\include` in `td.tex` and its filename stem
+to `CHAPTERS` in the Makefile, then run `make thesis` to refresh the checkpoints.
 
 ## Why this approach
 
@@ -96,8 +105,12 @@ Relative `figures/` paths continue to resolve from the thesis directory.
 | Editor root directive or latexmk command alone | Keeps the shared main, but a root directive alone does not select a chapter or isolate preview output. |
 | Small build configuration | Selected alongside `\includeonly`: `.latexmkrc` controls output and a Makefile supplies readable commands and auxiliary-file snapshots. |
 
-Verification covered the full thesis and all three previews, alphabetical
+Verification of the original workflow covered the full thesis and three previews, alphabetical
 bibliography output, unique keys, and clean source directories. A separate
 temporary fixture also tested real citations without `\nocite{*}`, references
 to omitted chapters, theorem numbering, shared macros, and a PDF loaded from
 `figures/`. Test content and assets were not added to the thesis chapters.
+
+The advisor-meeting outline update was verified with a full thesis build and
+all four preview targets. A fresh `make chapter2` also bootstraps the full build
+and retains Chapter 4 numbering. Final LaTeX and BibTeX logs were clean.

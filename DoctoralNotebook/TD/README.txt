@@ -6,8 +6,14 @@ Build from DoctoralNotebook/TD/:
     make thesis        # build/td.pdf
     make introduction  # build/introduction-preview.pdf
     make background    # build/background-preview.pdf
-    make chapter1      # build/chapter1-preview.pdf
+    make chapter1      # build/chapter1-preview.pdf (construction)
+    make chapter2      # build/chapter2-preview.pdf (invariants)
     make clean         # remove generated build/ output, including PDFs
+
+See CHAPTER_PLAN.md for the working outline and objectives from the advisor
+meeting of 21 October 2026. The existing Introduction precedes the three
+technical parts: Background, Pseudostable Maps and Their Virtual Class, and
+Pseudostable Gromov--Witten Invariants.
 
 See BUILDING.md for the full workflow, output locations, bibliography sorting,
 and preview limitations. The engine is pdfLaTeX; the bibliography processor is
@@ -32,8 +38,10 @@ Created:
   VarillyThesisMacros.tex       72 math commands and seven theorem environments.
   chapters/introduction.tex    Introduction; label chap:introduction.
   chapters/background.tex      Background; label chap:background.
-  chapters/chapter1.tex        Pseudostable Maps and the Main Construction;
-                               label chap:pseudostable-maps; title tentative.
+  chapters/chapter1.tex        Pseudostable Maps and Their Virtual Class;
+                               label chap:pseudostable-maps.
+  chapters/chapter2.tex        Pseudostable Gromov--Witten Invariants;
+                               label chap:pseudostable-invariants.
   figures/.gitkeep             Keeps the empty figure directory in version control.
   docs/template-example.tex.txt Exact original td.tex, including all instructions,
                                sample prose, comments, and public-domain license.
@@ -43,6 +51,7 @@ Created:
   .latexmkrc                   Shared pdfLaTeX defaults and build/ output.
   Makefile                     Full/preview/clean targets with isolated caches.
   BUILDING.md                  Current compilation and preview instructions.
+  CHAPTER_PLAN.md              Chapter objectives, writing order, and proof inputs.
 
 thesis.cls is unchanged. No source outside TD was modified. The original
 headers and DoctoralNotebook/bibiDoctoralNotebook.bib were not changed.
@@ -69,8 +78,9 @@ C: mainTD.tex plus archived td.tex.
 Each chapter uses \include: chapters naturally start on new pages. The Makefile
 now selects individual chapters through \includeonly in the main document.
 After changing chapter structure, run a full build to refresh preview snapshots.
-The main has no thesis prose. Chapter files contain only titles, unique labels,
-and TODO comments, with no invented mathematical statements.
+The main has no thesis prose. The background chapter retains the author's
+existing writing. New chapter/section headings and objective/TODO comments
+implement the working outline without inserting unproved mathematical claims.
 
 Original template and class
 ---------------------------
@@ -337,11 +347,11 @@ not establish ownership. On future import, record the original path, creator,
 source file, cropping, and any citation/license. Preserve originals. Avoid the
 old TM source's 'figs/' versus actual 'Figs/' case mismatch on portable builds.
 
-Verification
-------------
+Initial setup and preview verification (historical)
+--------------------------------------------------
 
 The restructured main compiles from TD with pdfLaTeX (TeX Live 2025), BibTeX
-0.99d, and latexmk's settling passes. The current result is a 10-page PDF:
+0.99d, and latexmk's settling passes. At that stage the result was a 10-page PDF:
 title, copyright placeholder, abstract placeholder, TOC, three chapter stubs,
 and the complete provisional bibliography. All 30 current entries are recognized.
 All three chapter previews also build successfully under build/. BUILDING.md
@@ -365,3 +375,13 @@ explicit compilation failure. Original and final geometry dimensions match.
 The class and archived original source match their pre-edit copies exactly.
 Visual review of the title page, TOC, tentative third chapter, and bibliography
 confirmed the expected layout and readable text, including the accented name.
+
+Advisor-meeting outline update
+------------------------------
+
+The working outline based on the 21 October 2026 meeting adds the invariants
+chapter and records objectives as source comments and in CHAPTER_PLAN.md.
+The existing category-theory text, class, macro header, and bibliography were
+preserved. A complete build and all four previews passed with clean final
+LaTeX/BibTeX logs. The new chapter2 preview also passed from a fresh build.
+These are compilation checks, not verification of the planned research claims.

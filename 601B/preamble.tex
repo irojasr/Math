@@ -99,6 +99,7 @@
 \usepackage{etoolbox}
 \usepackage{ifthen}
 \usepackage{comment}
+\usepackage{soul}
 
 % --------------------------------------------------------------------------
 % Graphics, diagrams, and commutative diagrams
@@ -343,6 +344,112 @@
 \crefname{observation}{observation}{observations}
 \crefname{convention}{convention}{conventions}
 \crefname{notation}{notation}{notations}
+
+% --------------------------------------------------------------------------
+% Inline study notes
+% --------------------------------------------------------------------------
+
+% This framework matches the inline annotations used in the Behrend--Manin,
+% Behrend--Fantechi, and Behrend Gromov--Witten study files.  The separate
+% N1, N2, ... counter keeps added notes distinct from the course text.
+\theoremstyle{plain}
+\newtheorem{Th}{Theorem}
+\renewcommand{\theTh}{N\arabic{Th}}
+\newtheorem{Prop}[Th]{Proposition}
+\newtheorem{Lem}[Th]{Lemma}
+\newtheorem{Cor}[Th]{Corollary}
+\newtheorem*{nonum-Th}{Theorem}
+\newtheorem*{nonum-Prop}{Proposition}
+\newtheorem*{nonum-Cor}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{NotesDef}[Th]{Definition}
+\let\Def\NotesDef
+\let\endDef\endNotesDef
+\newtheorem{Ex}[Th]{Example}
+\newtheorem{Ej}[Th]{Exercise}
+\newtheorem*{nonum-Def}{Definition}
+\newtheorem*{nonum-Ex}{Example}
+\newtheorem*{nonum-Ej}{Exercise}
+\newtheorem*{Qn}{Question}
+
+\theoremstyle{remark}
+\newtheorem{Rmk}[Th]{Remark}
+\newtheorem*{nonum-Rmk}{Remark}
+
+% Familiar untitled black-frame, white-background note boxes.  Enlarged
+% commutative-diagram settings apply only inside a ptcb.
+\tikzcdset{study diagram/.style={
+  font=\large,
+  row sep=large,
+  column sep=large,
+  labels={font=\normalsize},
+  arrows={line width=.6pt}
+}}
+
+\newtcolorbox{ptcb}[1][]{
+  colframe=black,
+  colback=white,
+  breakable,
+  enhanced,
+  before upper={\tikzcdset{every diagram/.append style={study diagram}}},
+  #1
+}
+
+\newcommand{\legend}[1]{\par\smallskip{\centering\small #1\par}}
+
+% Rounded highlights.  Their colors intentionally have no fixed semantics.
+% Inline mathematics inside a highlight should use \(...\).
+\definecolor{noteblue}{HTML}{00C0F3}
+\definecolor{notegreen}{HTML}{6DC067}
+\definecolor{notepink}{HTML}{F07DAA}
+\soulregister\ref7
+
+% Let SOUL accept the \(...\) inline-math delimiters used in these notes.
+\ExplSyntaxOn
+\tl_new:N \l__notes_highlight_tl
+\tl_const:Nx \c__notes_math_toggle_tl { \char_generate:nn {36}{3} }
+\cs_new_protected:Npn \notesHighlightText #1
+  {
+    \tl_set:Nn \l__notes_highlight_tl {#1}
+    \tl_replace_all:NnV \l__notes_highlight_tl { \( }
+      \c__notes_math_toggle_tl
+    \tl_replace_all:NnV \l__notes_highlight_tl { \) }
+      \c__notes_math_toggle_tl
+    \exp_args:NV \hl \l__notes_highlight_tl
+  }
+\ExplSyntaxOff
+
+\makeatletter
+\newcommand{\roundedhighlight}[1]{%
+  \begingroup
+  \setuloverlap{2pt}%
+  \def\SOUL@ulunderline##1{{%
+    \setbox\z@\hbox{##1}%
+    \rlap{\SOUL@ulcolor{\tikz[overlay,blend mode=darken]{%
+      \fill[rounded corners=2pt]
+        (-\SOUL@uloverlap,-\SOUL@uldp)
+        rectangle (\dimexpr\wd\z@+\SOUL@uloverlap\relax,\SOUL@ulht);%
+    }}}%
+    \unhcopy\z@
+  }}%
+  \notesHighlightText{#1}%
+  \endgroup
+}
+\makeatother
+
+\DeclareRobustCommand{\hlblue}[1]{{\sethlcolor{noteblue}\roundedhighlight{#1}}}
+\DeclareRobustCommand{\hlgreen}[1]{{\sethlcolor{notegreen}\roundedhighlight{#1}}}
+\DeclareRobustCommand{\hlpink}[1]{{\sethlcolor{notepink}\roundedhighlight{#1}}}
+
+% Mark a highlighted source passage with
+%   \passagemark\label{passage:descriptive-name}
+% and refer to it from a nearby ptcb using \ref.
+\newcounter{passage}
+\newcommand{\passagemark}{%
+  \refstepcounter{passage}%
+  \textsuperscript{\normalfont[\thepassage]}%
+}
 
 % --------------------------------------------------------------------------
 % Bibliography

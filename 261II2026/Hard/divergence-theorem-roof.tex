@@ -1,0 +1,201 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{libertine}
+\usepackage{graphicx,pgfplots,tikz}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\definecolor{roofink}{RGB}{26,94,102}
+\definecolor{wallink}{RGB}{152,91,34}
+
+\begin{document}
+{\large\bfseries Math 261 --- Divergence theorem challenge}
+\medskip
+
+\textbf{Flux through a radial roof}
+
+Let $r=\sqrt{x^2+y^2}$, and let $S$ be the upward-oriented surface
+\[
+z=h(r)=2+4\sin^2(\pi r^2),\qquad 0\le r\le 1.
+\]
+Define
+\[
+E=e^{(1-r^2)z^2}, \qquad A=\bigl(1+2(1-r^2)z^2\bigr)E,\qquad
+\vec F=(xA,\ yA,\ 1+z^2+2z(r^2z^2-1)E).
+\]
+Use the divergence theorem to find the exact flux of $\vec F$ through $S$.
+
+\bigskip
+{\large\bfseries Geometry of the closed solid}
+
+The roof has an annular crest at $r=1/\sqrt2$ and $z=6$. Its center and
+rim are at $z=2$. The rim meets the top of the cylinder $W$, whose bottom
+is the disk $B$ in the $xy$-plane.
+
+\bigskip
+\noindent
+\begin{minipage}[t][3.50in][t]{0.50\linewidth}
+\vspace{0pt}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  view={0}{55},
+  x={(2.12cm,0cm)}, y={(0cm,1.42cm)}, z={(0cm,0.39cm)},
+  xmin=-1.6,xmax=1.6,ymin=-1.1,ymax=1.1,zmin=-1.0,zmax=7.6,
+  hide axis, clip=false,
+  every axis plot/.append style={forget plot},
+  ]
+% The disk and cylindrical wall, drawn below the roof.
+\addplot3[draw=none,fill=black!3,samples=49,samples y=0,domain=0:360]
+  ({cos(x)},{sin(x)},{0}) \closedcycle;
+\addplot3[surf,shader=flat,draw=wallink!30,fill=wallink!18,
+  samples=17,samples y=2,domain=180:360,y domain=0:2,z buffer=sort]
+  ({cos(x)},{sin(x)},{y});
+\addplot3[black!70,semithick,no marks,samples=49,samples y=0,domain=180:360]
+  ({cos(x)},{sin(x)},{0});
+% A mesh of the roof h(r), with radius r and angle theta.
+\addplot3[surf,shader=flat,draw=roofink!55,fill=roofink!13,
+  samples=15,samples y=30,domain=0:1,y domain=0:360,z buffer=sort]
+  ({x*cos(y)},{x*sin(y)},{2+4*(sin(180*x*x))^2});
+\addplot3[roofink,semithick,no marks,samples=49,samples y=0,domain=180:360]
+  ({cos(x)},{sin(x)},{2});
+% Annotation arrows point outward on the three respective parts.
+\draw[black,thick,-{Stealth[length=2mm]}]
+  (axis cs:0,0.7071,6)--(axis cs:0,0.7071,7.35)
+  node[above,font=\small] {$\vec N_S$};
+\draw[black,thick,-{Stealth[length=2mm]}]
+  (axis cs:0.866,-0.5,1)--(axis cs:1.15,-0.664,1)
+  node[right,font=\small] {$\vec N_W$};
+\draw[black,thick,-{Stealth[length=2mm]}]
+  (axis cs:-0.53,-0.848,0)--(axis cs:-0.53,-0.848,-1.05)
+  node[below,font=\small] {$\vec N_B$};
+\node[anchor=east,font=\small,text=roofink]
+  (roof-label) at (axis cs:-1.14,0,5.55) {Roof $S$};
+\draw[roofink,thin] (roof-label.east)--(axis cs:-0.64,0.23,5.90);
+\node[anchor=east,font=\small] (wall-label)
+  at (axis cs:-1.13,0,0.5) {Wall $W$};
+\draw[black!70,thin] (wall-label.east)--(axis cs:-0.93,-0.37,1.1);
+\node[anchor=west,font=\small] (floor-label)
+  at (axis cs:0.66,-0.85,-0.55) {Floor $B$};
+\draw[black!70,thin] (floor-label.west)--(axis cs:0.43,-0.90,0);
+\end{axis}
+\end{tikzpicture}%
+}
+\vfill
+
+{\small The closed solid under $S$.}
+\end{minipage}\hfill
+\begin{minipage}[t][3.50in][t]{0.47\linewidth}
+\vspace{0pt}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=2.12cm,y=0.61cm,font=\small,>=Stealth]
+  \path[fill=gray!13]
+    (-1,0)--(1,0)--(1,2)
+    -- plot[domain=1:-1,samples=101] (\x,{2+4*sin(180*(\x)^2)^2})
+    --cycle;
+  \draw[gray!65,thin,dashed,->] (0,0)--(0,7.15) node[above] {$z$};
+  \draw[gray!65,thin,dotted] (-1.14,6)--(0.707107,6);
+  \draw[gray!65,thin,dotted] (-1.14,2)--(-1,2);
+  \node[left] at (-1.14,6) {$6$};
+  \node[left] at (-1.14,2) {$2$};
+  \draw[gray!65,thin,->] (-1.2,0)--(1.43,0) node[right] {$x$};
+  \draw[very thick] (-1,0)--(1,0);
+  \draw[wallink,very thick] (-1,0)--(-1,2) (1,0)--(1,2);
+  \draw[roofink,very thick]
+    plot[domain=-1:1,samples=101] (\x,{2+4*sin(180*(\x)^2)^2});
+  \node[below] at (-1,0) {$-1$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (1,0) {$1$};
+  \node at (-0.54,1.05) {$V$};
+  \draw[roofink,thick,->] (-0.707107,6)--(-0.707107,7.15)
+    node[above,black] {$\vec N_S$};
+  \draw[wallink,thick,->] (1,1.03)--(1.30,1.03)
+    node[right,black] {$\vec N_W$};
+  \draw[thick,->] (0.42,0)--(0.42,-1.01)
+    node[below] {$\vec N_B$};
+  \node[roofink,right] at (0.77,6.0) {$S$};
+  \node[wallink,left] at (0.98,1.45) {$W$};
+  \node[above] at (0.43,0.06) {$B$};
+\end{tikzpicture}%
+}
+\vfill
+
+{\small Slice through $y=0$, with outward normals.}
+\end{minipage}
+
+\newpage
+{\large\bfseries Worked solution}
+
+\textbf{1. Close the roof.}
+In cylindrical coordinates, the solid $V$ has bounds
+\[
+\left\{\begin{aligned}
+  &0\le \theta\le 2\pi,\\
+  &0\le r\le 1,\\
+  &0\le z\le h(r).
+\end{aligned}\right.
+\]
+Its boundary consists of $S$, the wall $W$ at $r=1$ for $0\le z\le 2$,
+and the disk $B$ at $z=0$. The upward orientation of $S$ is outward from
+the solid. Write $\Phi_S,\Phi_W,\Phi_B$ for the outward fluxes.
+
+\textbf{2. Find the divergence.}
+With $H(r,z)=ze^{(1-r^2)z^2}$ we have $A=H_z$ and $H_r=-2rz^3E$.
+Thus $F_3=1+z^2-2H-rH_r$. For $r>0$, the chain rule gives
+\[
+\begin{aligned}
+\partial_x(xA)+\partial_y(yA)&=2A+\frac{x^2+y^2}{r}A_r=2A+rA_r,\\
+\partial_zF_3&=2z-2A-rA_r.
+\end{aligned}
+\]
+Hence $\nabla\cdot\vec F=2z$. This holds on the axis by continuity
+because the field is smooth in Cartesian coordinates. The divergence
+theorem gives
+\[
+\begin{aligned}
+\Phi_S+\Phi_W+\Phi_B
+&=\int_0^{2\pi}\int_0^1\int_0^{h(r)}2z\,r\,\dd z\,\dd r\,\dd\theta
+=2\pi\int_0^1 h(r)^2\,r\,\dd r\\
+&=\int_0^\pi (2+4\sin^2 u)^2\,\dd u
+=\pi\left(4+16\cdot\tfrac12+16\cdot\tfrac38\right)=18\pi.
+\end{aligned}
+\]
+The substitution is $u=\pi r^2$. The averages $1/2$ and $3/8$ follow from
+$\sin^2 u=(1-\cos 2u)/2$ and
+$\sin^4 u=(3-4\cos 2u+\cos 4u)/8$ over $0\le u\le\pi$.
+
+\textbf{3. Subtract the fluxes through the wall and floor.}
+On $W$, we have $r=1$, $A=1$, and $\vec N_W=(x,y,0)$. Therefore
+$\vec F\cdot\vec N_W=x^2+y^2=1$. On $B$, $F_3=1$ and the outward
+normal is $\vec N_B=(0,0,-1)$, so $\vec F\cdot\vec N_B=-1$. Hence
+\[
+\Phi_W=\int_0^{2\pi}\int_0^2 1\,\dd z\,\dd\theta=4\pi,\qquad
+\Phi_B=-\int_0^{2\pi}\int_0^1 r\,\dd r\,\dd\theta=-\pi.
+\]
+The requested flux is $\boxed{\Phi_S=18\pi-4\pi-(-\pi)=15\pi}$.
+
+\textbf{Direct check.}
+Parametrize the roof by $\vec R(r,\theta)=(r\cos\theta,r\sin\theta,h(r))$.
+The cross product
+$\vec R_r\times\vec R_\theta=r(-h'(r)\cos\theta,-h'(r)\sin\theta,1)$
+points upward for $r>0$. Dotting with $\vec F(\vec R(r,\theta))$ gives
+\[
+r\bigl(1+h(r)^2\bigr)-\frac{\dd}{\dd r}\bigl[r^2H(r,h(r))\bigr].
+\]
+The derivative collects $2rH+r^2H_r+r^2h'H_z$ on the roof. Since
+$h(1)=2$ and $H(1,2)=2$, integration gives
+\[
+\Phi_S = 2\pi\int_0^1 (1+h(r)^2)\,r\,\dd r
+-2\pi\bigl[r^2H(r,h(r))\bigr]_0^1
+=\pi+18\pi-4\pi=15\pi.
+\]
+\end{document}

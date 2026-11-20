@@ -1,7 +1,8 @@
 LATEXMK ?= latexmk
+CHAPTERS := introduction background chapter1 chapter2
 
 .DEFAULT_GOAL := thesis
-.PHONY: thesis introduction background chapter1 clean
+.PHONY: thesis $(CHAPTERS) clean
 # Serialize shared full-build bootstrapping, including when make -j is used.
 .NOTPARALLEL:
 
@@ -10,9 +11,8 @@ thesis:
 
 # Seed includeonly's labels and counter checkpoints from the last full build.
 # Separate auxiliary directories keep previews from overwriting that snapshot.
-introduction background chapter1:
-	@for aux in build/td.aux build/chapters/introduction.aux \
-		build/chapters/background.aux build/chapters/chapter1.aux; do \
+$(CHAPTERS):
+	@for aux in build/td.aux $(addprefix build/chapters/,$(addsuffix .aux,$(CHAPTERS))); do \
 		if test ! -s "$$aux"; then $(MAKE) thesis || exit $$?; break; fi; \
 	done
 	@mkdir -p build/previews/$@/chapters

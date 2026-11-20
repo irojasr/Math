@@ -89,13 +89,19 @@ Phew it's been a long time
           \[0\to TX\to f^\ast TY\to\quot{f^\ast TY}{TX}\to 0\]
 
           is an exact sequence. Here \(TX\) denotes \(X\)'s tangent sheaf. Find enough conditions on \(f\) which guarantee that this sequence is indeed exact.
-    \item Answer question \ref{qn-gnr-function-total-lambda}. (Resolved: This was about the total lambda class idea on generating functions.)
+    \item Resolved: The question about the total lambda class in generating functions.
 \end{itemize}
 \red{TO DO 10 20260113}
 \begin{itemize}
     \item Figure out the business about cusps deformations and whatever \(\un{\bC}x\) is. In general normalization sequences.
     \item prove a result about the product \((\la^{\ps})(\prod\psi's)\)
     \item prove the general case of \(C^{\ps}(g,d)\)
+\end{itemize}
+\red{TO DO 11 20261116}
+\begin{itemize}
+    \item Finish the proof of the Bicanonical equivalence
+    \item Finish understanding \(\tau\)-marked graphs.
+    \item Finish showing that the scheme \(Z\) satisfies the universal property in the proof that \(M^{\ps}(\tau)\) is DM.
 \end{itemize}
 }
 \newpage
@@ -3104,7 +3110,7 @@ Following Stacks Project, we define the stack of curves and enumerate certain pr
 \begin{Def}\label{def-category-of-curves}
     We define the category \(\cat{Curves}\) via its
     \begin{enumerate}
-        \item Objects: \(E=(X\xrightarrow{\pi}S)\) are families of curves over schemes \(S\). Total spaces \(X\) are algebraic spaces and the map \(\pi\) is flat, proper and finitely presented; and its
+        \item Objects: \(E=(X\xrightarrow{\pi}S)\) are families of curves over schemes \(S\). Total spaces \(X\) are algebraic spaces and the map \(\pi\) is flat, proper, finitely presented, and has relative dimension\(\leq 1\).
         \item Morphisms: For two families of curves \(E=(X\to S)\), \(F=(Y\to T)\), a morphism \(\al:F\to E\) is a pair \((f,g)\) where \(f\) is a morphism of algebraic spaces and \(g\) is a morphism of schemes such that the following diagram is cartesian:
         \begin{center}
            \begin{tikzcd} 
@@ -3379,7 +3385,8 @@ same stack.
         has \(\ell(E)\geq2\).
     \end{enumerate}
     Let \(\ov{\cM}^{\ps}_{g,n}\subset\mathfrak M^{\ps}_{g,n}\) denote this
-    open locus.  In the unpointed case this is Schubert's condition: rational
+    open locus.  In the unpointed case this is the condition of
+    Definition~\ref{def:ps-schubert}: rational
     subcurves have at least three distinguished points and genus-one
     subcurves have at least two; compare
     \cite[Definition in the Introduction and Section~4]{SchubertPSModSps},
@@ -3630,7 +3637,7 @@ forget the map without stabilizing the source, and let
     virtual-dimension formula follows from Riemann--Roch.
 
     This is exactly the architecture used for ordinary stable maps in
-    \cite{BehrendGWAlgebraicGeometry}; compare the local source
+    \cite{Behrend}; compare the local source
     \texttt{Papers/BehrendGWInvarsAG/Behrend.tex}, lines 701--749.  On the
     nodal locus the construction restricts to the usual complex
     \((R\pi_*f^*T_X)^\vee\), together with the usual deformation theory of
@@ -3722,6 +3729,687 @@ properness, the technical localization hypotheses, and identification of the
 fixed-locus contributions must remain explicitly conditional.
 
 \fi
+
+% --- BEGIN FA26 THESIS EXERCISE ROADMAP ---
+\chapter{FA26 -- Thesis Exercises}
+\label{chap-fa26-thesis-exercises}
+
+\section{The Stack of Prepseudostable Curves}
+
+\begin{Ej}[Define the stack of source curves]
+\label{thesis-ex:source-curves}
+Define the stack \(\mathfrak M^{\leq A_2}_{g,n}\). Define its
+graph-indexed version \(\mathfrak M^{\leq A_2}(\tau)\), distinguishing
+the vertex curves from their glued curve.
+\end{Ej}
+
+Following Behrend's \cite{Behrend} definition of prestable curves, and the Stacks Project \cite[\href{https://stacks.math.columbia.edu/tag/0D4Z}{Tag 0D4Z}]{StacksProject}'s definition of the stack of curves, we define the stack of prepseudostable curves. 
+
+\begin{Def}\label{def:prepscurve}
+    A prepseudostable genus \(g\), \(n\) marked curve (or an \emph{at-most-}\(A_2\) curve) over a \(k\)-scheme \(S\) is 
+    \[
+      \bigl(\pi:C\to S, (\sg_i)_{i=1}^n\bigr)
+    \]
+    such that \(C\) is an algebraic space, \(\pi\) is finitely presented, proper, flat and has relative dimension \(\leq 1\). Additionally, every geometric fiber \(C_x\) is a connected, with \emph{at-worst} nodal and cuspidal singularities and arithmetic genus \(g\).\par
+    The markings are sections \(\sg_i:S\to C\) with pairwise disjoint images contained in the smooth locus of \(\pi\).\par
+    We denote \(\mathfrak M^{\leq A_2}_{g,n}\) the stack of prepseudostable curves.
+\end{Def}
+
+
+To talk about the graph-indexed version, we recall the definition of modular graph from Behrend-Manin. Following \cite[Definitions~1.1 and~1.5]{BehrendManin}:
+
+\begin{Def}
+\label{notes:def:modular-graph}
+ A modular graph
+\(\Ga=(V,H;\del,j,g)\) has finite sets
+\begin{itemize}
+  \item \(V\) of vertices, and
+  \item \(H\) of half-edges (or flags).
+\end{itemize}
+The maps are
+\begin{itemize}
+  \item \(\del:H\to V\), recording the vertex of each flag;
+  \item \(j:H\to H\), an involution pairing flags;
+  \item \(g:V\to\bZ_{\geq0}\), recording each vertex genus.
+\end{itemize}
+With the maps we build:
+\begin{itemize}
+  \item The set of legs \(L=\set{h\in H: j(h)=h}\).
+  \item And the set of edges \(E=\set{\set{h,j(h)}:h\in H,\ j(h)\neq h}\).
+\end{itemize}
+
+The valence of \(v\) is \(|v|=|\del^{-1}(v)|\).
+\end{Def}
+
+With this we can now define \(\tau\)-marked prepseudostable curves.
+
+\begin{Def}
+    Let \(\tau\) be a modular graph and \(S\) a \(k\)-scheme. A (family of) \(\tau\)-marked prepseudostable curve over \(S\) is determined by a pair \(((C_v)_{v\in \tau},(p_i)_{i\in H})\) such that:
+  \begin{itemize}
+    \item Each \(\pi_v: C_v\to S\) is a prepseudostable genus \(g(v)\), \(|\del^{-1}(v)|\) marked curve.
+    \item The markings on each curve are determined by smooth, pairwise disjoint sections \(p_i:S\to C_{\del(i)}\).
+  \end{itemize}
+  \(\mathfrak M^{\leq A_2}(\tau)\) denotes the stack of \(\tau\)-marked prepseudostable curves.
+\end{Def}
+
+\begin{Rmk}
+    It possible to determine a unique curve associated to \(((C_v)_{v\in \tau},(p_i)_{i\in H})\) by gluing. 
+  \[
+    C_{\gl}\defeq \left(\bigsqcup_{v\in\tau}C_v\right)/((i,j)\in E(\tau)\To p_i(s)\sim p_j(s)). 
+  \]
+  In other words, the gluing data is determined by the edges of the graph \(\tau\). It occurs that \(C_{\gl}\in\lie{M}^{\leq A_2}_{g(\tau),|L|}\).
+\end{Rmk}
+
+This gluing is guaranteed by analogues of \cite[Propositions~2.4 and 2.5]{BehrendManin}.
+
+\begin{Prop}[Glue two curves]\label{prop:twoGlue}
+    Let \(C,D\) be two prepseudostable curves over a scheme \(S\). If \(p,q\) are sections of \(C,D\) in the smooth locus of \(C_s,D_s\) for every geometric point \(s\) of \(S\) respectively, then there is a prepseudostable \(E\) over \(S\) with maps \(f:C\to E,\ g:D\to E\) satisfying:
+    \begin{enumerate}
+        \item \(f(p)=g(q)\)
+        \item \(E\) is universal among \(S\)-schemes with this property.
+    \end{enumerate}
+\end{Prop}
+
+The universal property in question is the following. If there exists another \(E'\in\Sch/S\) with maps 
+\[
+f':C\to E',\ g':D\to E',\word{such that}f'(p)=g'(q),
+\] 
+then there is a unique morphism \(E\to E'\) such that the following diagram commutes:
+
+\[
+    \begin{tikzcd}[column sep=large,row sep=large]
+      S \arrow[r,"p"] \arrow[d,"q"']
+        & C \arrow[d,"f"] \arrow[ddr,"f'",bend left=20] & \\
+      D \arrow[r,"g"'] \arrow[drr,"g'"',bend right=20]
+        & E \arrow[dr,dashed,"\exists!\,h"] & \\
+        & & E'
+  \end{tikzcd}
+\]
+
+\begin{Prop}[Glue into a node]\label{prop:nodeGlue}
+    Let \(C\) be a prepseudostable curves over a scheme \(S\). If \(p,q\) are sections of \(C\) in the smooth locus of \(C_s\), and \(p(t)\neq q(t)\) for every geometric point \(s\) of \(S\) respectively, then there is a prepseudostable \(D\) over \(S\) with a morphism \(f:C\to D\) satisfying:
+    \begin{enumerate}
+        \item \(f(p)=f(q)\)
+        \item \(D\) is universal among \(S\)-schemes with this property.
+    \end{enumerate}
+\end{Prop}
+
+The universal property in this case is that: if there is another \(D'\in\Sch/S\) with 
+\[
+f':C\to D',\word{such that}f'(p)=f'(q),
+\]
+there is a unique morphism \(g:D\to D'\) such that the diagram commutes:
+\[
+\begin{tikzcd}[column sep=large, row sep=1.5em]
+  & & D \arrow[dd, dashed, "\exists!\,g"] \\
+  S \arrow[r, shift left=1.5ex, "p"]
+    \arrow[r, shift right=1.5ex, "q"']
+    & C \arrow[ur, "f"] \arrow[dr, "f'"']
+    & \\
+  & & D'
+\end{tikzcd}
+\]
+
+\begin{Ej}
+    Prove the previous two propositions.
+\end{Ej}
+
+\begin{Ex}
+For the case of 
+\[
+\tau=\texttt{fundclass(g,n)},
+\]
+we have that \(\lie{M}^{\leq A_2}(\tau)\isom\lie{M}^{\leq A_2}_{g,n}\). Intuitively, this is because all graphs contract (respecting genus) to the one vertex graph with all the marks. 
+\end{Ex}
+
+\section{Pseudostable curves}
+
+\begin{Ej}[Identify the pseudostable-curve locus]
+\label{thesis-ex:pseudostable-curve-locus}
+\leavevmode\par
+Define \(\overline{M}^{\ps}(\tau)\). Prove that it is an open
+substack of \(\mathfrak M^{\leq A_2}(\tau)\).
+\end{Ej}
+
+Definitions~\ref{def:ps-schubert} and~\ref{def:ps-normalization} give the subcurve and normalization formulations of pseudostability. It is important to make a distinction that curves and (families of) curves are different kinds of objects. In the previous setting we were talking about (families of) curves whereas here we'll be talking about curves. We hope that the distinction is obvious when the time for it to be obvious arises.
+
+\begin{Def}[Pseudostability via subcurves; {\cite[Introduction, p.~297]{SchubertPSModSps}}]
+\label{def:ps-schubert}
+    A reduced connected complete curve (\emph{of genus at least 3}) is \term{pseudostable} if
+    \begin{enumerate}
+        \item it has only ordinary double points and ordinary cusps as singularities;
+        \item every subcurve of genus 1 meets the rest of the curve at at least 2 points; and
+        \item every subcurve of genus 0 meets the rest of the curve at at least 3 points.
+    \end{enumerate}
+\end{Def}
+
+\begin{Rmk}
+    We assume that subcurves are irreducible components equipped with its singularities.
+\end{Rmk}
+
+\begin{Def}[Pseudostability via normalization; adapted from {\cite[Section~2.1, p.~5]{RenzoAndCo}}]
+\label{def:ps-normalization}
+    A curve of genus $g$ with $n$ marked points is \emph{pseudostable} if it satisfies the following conditions:
+    \begin{enumerate}
+        \item All marked points are distinct and contained in the smooth locus of the curve.
+        \item All singularities of the curve are nodes or cusps.
+        \item\label{cond:ps-normalization} Each connected component of the normalization of the curve with genus \(g\) and \(s\) special points has \((g, s)\) not equal to
+        \((0, 0)\), \((0, 1)\), \((0, 2)\), \((1, 0)\), \((1, 1)\), or \((2, 0)\).
+        \item\label{cond:ps-no-elliptic-tails} The curve has no elliptic tails: there is no connected reduced proper subcurve of arithmetic genus one, containing no marked points, which meets the rest of the curve at exactly one point.
+    \end{enumerate}
+    Condition~(\ref{cond:ps-normalization}) is equivalent to $g$ and $s$ satisfying $g + s > 2$.
+\end{Def}
+
+The numerical condition in Definition~\ref{def:ps-normalization} is also stated in
+\cite[Definition~2.2]{MattAndRenzo}. Condition~(\ref{cond:ps-no-elliptic-tails})
+explicitly incorporates the elliptic-tail exclusion discussed after the
+definition in \cite[Section~2.1, p.~5]{RenzoAndCo}.
+
+\begin{Th}[Equivalence of the pseudostability conditions]
+\label{thm:ps-equivalence}
+    For curves of genus \(g\geq 3\), Definitions~\ref{def:ps-schubert} and~\ref{def:ps-normalization} are equivalent.
+\end{Th}
+
+\begin{ptcbp}
+Assume a curve is pseudostable in the sense of Definition~\ref{def:ps-schubert}, then it only has nodes or cusps as singularities and no marks. Now let us analyze a component \(C\) of the normalization.
+\begin{itemize}
+    \item For \(g(C)\geq 3\), we have no issues.
+    \item If \(g(C)=2\), then it must've been attached to the main curve in at least one point because the total genus is at least 3. If the genus comes from self nodes, then the normalization contains 2 more special points per genus other than the attachment. Thus, the normalization either has
+    \[
+    (g,s)=\begin{cases}
+        (2,s)\word{with}s\geq 1,\\
+        (1,s)\word{with}s\geq 3,\\
+        (0,s)\word{with}s\geq 5.
+    \end{cases}
+    \]
+    In all cases, we satisfy condition~(\ref{cond:ps-normalization}) of Definition~\ref{def:ps-normalization}.
+    \item In the case of \(g(C)=1\), we first have that this component meets the curve in at least two points. This immediately rules out elliptic tails. When normalizing we have two cases 
+    \[
+    (g,s)=\begin{cases}
+        (1,s)\word{with}s\geq 2,\\
+        (0,s)\word{with}s\geq 4.
+    \end{cases}
+    \]
+    ruling out again the forbidden cases in condition~(\ref{cond:ps-normalization}) of Definition~\ref{def:ps-normalization}.
+    \item The case for \(g(C)=0\) asks for at least 3 points of connection. So we have \(s\geq 3\) in this case. 
+\end{itemize}
+This shows that a pseudostable curve in the sense of Definition~\ref{def:ps-schubert} is pseudostable in the sense of Definition~\ref{def:ps-normalization}.
+\tcbline 
+Suppose now we have a curve without marks that is pseudostable in the sense of Definition~\ref{def:ps-normalization}. Its singularities are only nodes and cusps. We have to analyze the subcurves:
+\begin{itemize}
+    \item If we have a subcurve of genus 1 and consider its normalization it must be the case that
+    \[
+    (g,s)=\begin{cases}
+        (1,s)\word{with}s\geq 2,\\
+        (0,s)\word{with}s\geq 4.
+    \end{cases}
+    \]
+    because of the restrictions imposed by condition~(\ref{cond:ps-normalization}) of Definition~\ref{def:ps-normalization}. The two special points must correspond to nodes where the subcurve is attached to the rest of the curve.
+    \item Similarly, if there is a subcurve of genus 0, then it must have at least 3 special points. Those corresponds to nodes for attachments. 
+\end{itemize}
+We thus conclude both definitions are equivalent in the cases where they can be.
+\end{ptcbp}
+
+From here on, a pseudostable curve means a curve satisfying Definition~\ref{def:ps-normalization}.
+
+\begin{Th}[Bicanonical Equivalence]
+    A curve \((C,\un{p})\) is pseudostable if and only if 
+    \[
+        \left(\om_C\left(\sum p_i\right)\right)^{\ox 2}\quad\text{is very ample.}
+    \]
+\end{Th}
+
+We will make use of the following lemma. 
+
+\begin{Lem}\label{lem-highdegree-implies-veryample}
+    A line bundle on a curve \(L\to C\) is very ample if
+    \[
+        \deg(L\mid_{C_i}) \geq 2g_i+1
+    \]
+    where \(C_i\) is a connected subcurve of genus \(g_i\).
+\end{Lem}
+
+The proof of this fact uses Riemann-Roch and the equivalent definitions of very-ampleness via a closed embedding to projective space.
+
+\begin{Ej}
+    Prove the previous lemma.
+\end{Ej}
+
+Now, for the proof of the Bicanonical Equivalence:
+
+\begin{ptcbp}
+    Suppose a curve is pseudostable, this gives us the condition \(g+s>2\) for every component of the normalization. The bundle \(\om_C(\sum p_i)\) restricted to such component has degree
+    \[
+        \deg\ \om_C\left(\sum p_i\right)=2g-2+s\To\deg\ \left(\om_C\left(\sum p_i\right)\right)^{\ox 2}=4g-4+2s,
+    \]
+    and note that, given our condition, the following occurs:
+    \begin{align*}
+        &4g-4+2s>2g-4+4=2g\\
+        \To&\deg\ \left(\om_C\left(\sum p_i\right)\right)^{\ox 2}>2g.
+    \end{align*}
+    In particular the degree bound for the lemma \ref{lem-highdegree-implies-veryample} on very-ampleness holds, and in consequence the bundle \((\om_C(\sum p_i))^{\ox 2}\) is very ample.\par
+    On the other hand, we proceed by assuming the contrapositive. Suppose a curve was not pseudostable, assuming it still has singularities and markings, what fails is the condition \(g+s>2\) so we have \(g+s\leq 2\) for each component. In this scenario, we look for  \emph{a failure of the embedding into projective space.}\red{finish}
+\end{ptcbp}
+
+We define the stack of pseudostable curves in a similar fashion as \emph{at-most-}\(A_2\) curves. 
+
+\begin{Def}[The Stack of (Families of) Pseudostable Curves]
+    A (family of) pseudostable genus \(g\), \(n\) marked curve over a \(k\)-scheme \(S\) is 
+    \[
+      \bigl(\pi:C\to S, (\sg_i)_{i=1}^n\bigr),
+    \]
+    a marked curve such that every geometric fiber is a pseudostable curve.\par
+    We denote \(\overline M^{\ps}_{g,n}\) the stack of pseudostable curves.
+\end{Def}
+
+\begin{Th}[{\cite[Section~2.1, p.~5]{RenzoAndCo}}]
+Let \(g,n\geq 0\) satisfy \(g+n>2\).
+The moduli stack \(\overline{M}^{\ps}_{g,n}\)
+of pseudostable curves over \(\mathbb C\) is a smooth,
+proper Deligne--Mumford stack of dimension \(3g-3+n\).
+\end{Th}
+
+\begin{Def}[\(\tau\)-marked Pseudostable Curves]
+    Let \(\tau\) be  a modular graph, \(S\) a \(k\)-scheme, and consider the data
+    \[
+      ((C_v)_{v\in\tau},(p_i)_{i\in H}).
+    \]
+    \begin{itemize}
+    \item Each \(\pi_v: C_v\to S\) is a \emph{pseudostable} genus \(g(v)\), \(|\del^{-1}(v)|\) marked curve.
+    \item The markings on each curve are determined by smooth, pairwise disjoint sections \(p_i:S\to C_{\del(i)}\).
+  \end{itemize}
+\end{Def}
+
+In analogy to the gluing of two different stable curves we have the following.
+%Begin Assist
+\begin{Prop}[Separating gluing of pseudostable curves]
+\label{prop:ps-separating-gluing}
+In the setting of Proposition~\ref{prop:twoGlue}, assume that \(S\)
+is a \(\mathbb C\)-scheme and that \(C,D\) are pseudostable pointed
+families of types \((g_1,n_1+1)\), \((g_2,n_2+1)\), respectively,
+with \(g_i+n_i+1>2\) for \(i=1,2\). Let \(p,q\) be chosen markings.
+Then the pushout
+\[
+    E=C\amalg_S D,
+\]
+formed along \(p:S\to C\) and \(q:S\to D\), is a pseudostable
+family of genus \(g_1+g_2\) with the \(n_1+n_2\) remaining markings.
+It has the universal property of Proposition~\ref{prop:twoGlue},
+and its formation commutes with arbitrary base change \(S'\to S\).
+\end{Prop}
+
+However, unlike the case for self-gluing of stable curves, there is no unrestricted analogue of \cite[Proposition~2.5]{BehrendManin} with a pseudostable output and the same universal property. We realize this with an example.
+
+\begin{Ex}[Self-gluing need not preserve pseudostability]
+\label{ex:ps-self-gluing-obstruction}
+Let \(S=\operatorname{Spec}\mathbb C\), and consider 
+\[
+    \tau=\ttt{StableGraph([2,0],[[1],[2,3,4]],[(1,2),(3,4)])}.
+\]
+Choose an object of \(\overline{M}^{\ps}(\tau)\) over \(S\).
+Its vertex curves are
+\[
+  (C_1,p_1)\in\overline{M}^{\ps}_{2,1}(S),
+  \qquad
+  (C_2,p_2,p_3,p_4)\in\overline{M}^{\ps}_{0,3}(S).
+\]
+
+let \(A\) be a smooth genus-two curve and attach
+\(R\simeq\mathbb P^1\) to \(A\) at one point. Put two distinct markings
+\(p,q\) on \(R\), away from the attachment. Then
+\((C,p,q)=(A\cup R,p,q)\) is pseudostable, but the raw self-gluing
+\[
+    q_0:C\longrightarrow D=C/(p\sim q)
+\]
+creates an unmarked rational nodal elliptic tail, so \(D\) is not
+pseudostable. Pseudostabilization \(r:D\to Y\) contracts this tail to
+a cusp, but \(r\circ q_0\) does not have the original universal
+property: the compatible test map \(q_0:C\to D\) cannot factor through
+\(Y\), since \(r\circ q_0\) is constant on \(R\), whereas \(q_0\) is
+not. One may restrict self-gluing to inputs whose raw quotient is
+pseudostable, or study gluing followed by pseudostabilization as a
+different construction. The prepseudostable self-gluing statement in
+Proposition~\ref{prop:nodeGlue} is unaffected.
+\red{REVIEW THIS and UNDERSTAND}
+\end{Ex}
+% END Assist: separating gluing and the obstruction to self-gluing.
+
+\begin{Th}
+    The stack \(\ov{M}^{\ps}(\tau)\) is Deligne-Mumford, i.e. it has a étale presentation.
+\end{Th}
+
+\begin{ptcbp}
+    We may identify first
+    \[
+        \ov{M}^{\ps}(\tau)\isom \prod_{v\in\tau}\overline{M}^{\ps}_{g(v),|H_v|}
+    \]
+    and as each factor \(\overline{M}^{\ps}_{g(v),|H_v|}\) is already Deligne-Mumford, we have \(F_v: S_v\to\overline{M}^{\ps}_{g(v),|H_v|}\) étale, surjective presentations for each \(v\in\tau\). In order to construct a presentation for the graph-indexed stack, we define
+    \[
+        S\defeq\prod_{v\in\tau}S_v,\word{and}F=\prod_vF_v:S\to \ov{M}^{\ps}(\tau).
+    \]
+    Our claim is that \(F\) is the desired étale and surjective presentation. To see this, let \(G:T\to\ov{M}^{\ps}(\tau)\) be a morphism of stacks, where \(T\) is a scheme. Representability will be expressed by the diagram
+    \[
+    \begin{tikzcd}[column sep=5em]
+            \exists?Z\arrow[d, "\exists?\pi"',dashed, ""{name=scheme-column, anchor=center}]
+            & S\x_{\overline{M}^{\ps}(\tau)}T
+                \arrow[d, "\pr"', ""{name=stack-column, anchor=center}]
+                \arrow[r]
+            & S \arrow[d, "F"] \\
+            T & T \arrow[r, "G"'] & \overline{M}^{\ps}(\tau)
+            % This is an explanatory annotation between columns.
+            \arrow[from=scheme-column, to=stack-column, dashed,
+                shorten <=1em, shorten >=2em,
+                "\text{represents}"{xshift=-.5em}]
+        \end{tikzcd}
+    \]
+    We have to show that the stack \(S\x_{\overline{M}^{\ps}(\tau)}T\) is representable by a scheme \(Z\) and that the morphism \(\pi:Z\to T\) is étale and surjective.\par 
+    To that effect, let us take
+    \[
+        G_v\defeq \pr_v\circ G:T\to \overline{M}^{\ps}_{g(v),|H_v|},
+    \]
+    and by virtue of \(F_v\) being such a presentation we have the diagram
+    \[
+        \begin{tikzcd}[column sep=5em]
+            Z_v \arrow[d, "\pi_v"', ""{name=scheme-column, anchor=center}]
+            & S_v\x_{\overline{M}^{\ps}_{g(v),|H_v|}}T
+                \arrow[d, "\pr"', ""{name=stack-column, anchor=center}]
+                \arrow[r]
+            & S_v \arrow[d, "F_v"] \\
+            T & T \arrow[r, "G_v"'] & \overline{M}^{\ps}_{g(v),|H_v|}
+            % This is an explanatory annotation between columns.
+            \arrow[from=scheme-column, to=stack-column, dashed,
+                shorten <=1em, shorten >=2em,
+                "\text{represents}"{xshift=-.5em}]
+        \end{tikzcd}
+    \]
+    in which the scheme \(Z_v\) represents the fiber product and \(\pi_v\) is an étale and surjective morphism of schemes.\par
+    We now have to show that 
+    \[
+        Z\defeq\prod_{v\in\tau,T}Z_v\isom S\x_{\overline{M}^{\ps}(\tau)}T
+    \] 
+    and 
+    \[
+        \pi\defeq \pi_v\circ q_v\word{where}q_v:Z\to Z_v
+    \] 
+    is étale and surjective. We may use any index for the definition of \(\pi\) because \(\pi_u\circ q_u=\pi_v\circ q_v\) for any two vertices because of compatibilities of the fibered products.
+    \begin{enumerate}
+        \item First, \(Z\) is isomorphic to the fibered product in question because it satisfies the corresponding universal property. \red{FINISH}
+        \item Consider any two vertices \(u,v\) we have the diagram
+            \[
+            \begin{tikzcd}
+                Z_{u}\x_TZ_{v} \arrow[r, "p_u"] \arrow[d, "p_v"'] & Z_{u} \arrow[d, "\pi_u"] \\
+                Z_{v} \arrow[r, "\pi_v"']                               & T                         
+            \end{tikzcd}
+            \]
+        We have that \(p_v\) is the base change of \(\pi_u \) through \(\pi_v\). Thus, it's étale and surjective, because base change preserves these properties. Successively adding the remaining factors, the projection \(q_v:Z\to Z_v\) is a composition of base changes of \(\pi_w\)'s for \(w\neq v\). We conclude that \(q_v\) and therefore \(pi=\pi_v\circ q_v\) are étale and surjective.
+    \end{enumerate}
+    In conclusion, we have found the required presentation for \(\ov{M}^{\ps}(\tau)\) and thus it is a DM stack.
+\end{ptcbp}
+
+We may now proceed with the proof of exercise \ref{thesis-ex:pseudostable-curve-locus} on showing that \(\ov{M}^{\ps}(\tau)\) is an open substack of \(\lie{M}^{\leq A_2}(\tau)\). Essentially following Behrend \cite{Behrend}:
+
+\begin{ptcbp}
+    Let \(\cC_v\to\lie{M}^{\leq A_2}(\tau)\) be the universal curve corresponding to a vertex \(v\in\tau\) and \(\cC^{\ps}_v\) its pseudostabilization. We have the following facts:
+    \begin{enumerate}
+        \item \(\ov{M}^{\ps}(\tau)\) is the substack of \(\lie{M}^{\leq A_2}(\tau)\) over which 
+        \[p_v:\cC_v\to\cC^{\ps}_v\] 
+        is an isomorphism for any \(v\).
+        \item The universal curves \(\cC_v\) are proper over \(\lie{M}^{\leq A_2}(\tau)\).
+    \end{enumerate}
+    The second fact shows that the substack is open. \red{REVIEW}
+\end{ptcbp}
+
+\begin{Qn}
+    Does a pseudostabilization morphism for families exist already like the one described above? If not, should I follow chatGPT's advice or try to construct an open inmersions by hand following Stacks4Stupids or should I look at CTV?\par
+    Properness here means something about closed sets or similar, so it kinda makes sense that openness would follow from analyzing closedness. 
+\end{Qn}
+
+\section{Prepseudostable Curves are Smooth and Algebraic}
+
+\begin{Ej}[Establish the geometry of the source stack]
+\label{thesis-ex:source-stack-geometry}
+Prove that the stack of prepseudostable curves
+\(\mathfrak M^{\leq A_2}_{g,n}\) is algebraic and smooth, and show that
+\[
+    \dim\mathfrak M^{\leq A_2}_{g,n}=3g-3+n.
+\]
+%Construct its universal curve and relative dualizing line bundle. Verify that the universal family is proper, flat, and Gorenstein of relative dimension one. 
+Extend these statements to \(\mathfrak M^{\leq A_2}(\tau)\).
+\end{Ej}
+
+Solving this exercise depends on the smoothness of the forgetful morphism
+
+\[
+    \mathfrak M^{\leq A_2}_{g,n+1}
+    \longrightarrow
+    \mathfrak M^{\leq A_2}_{g,n}.
+\]
+
+\begin{Ej}
+    Verify that the morphism which forgets marks is indeed smooth.
+\end{Ej}
+
+Given the result of exercise \ref{thesis-ex:pseudostable-curve-locus} on \(\overline{M}^{\ps}(\tau)\) being an open substack of \(\mathfrak M^{\leq A_2}(\tau)\), the composition of the inclusion and the forgetful morphism is also smooth. With this we can proceed with proving algebraicity.
+
+\begin{ptcbp}
+Consider the diagram
+
+\[
+    \begin{tikzcd}[column sep=4em, row sep=large]
+    Z_T \arrow[d, "\pi_T"'] \arrow[r, dashed, "\text{represents}"]
+        & S\times_{\mathfrak M^{\leq A_2}_{g,n}} T
+            \arrow[d, "\operatorname{pr}_T"']
+            \arrow[r, "\operatorname{pr}_S"]
+        & S=\coprod_m U_m \arrow[d, "F"] \\
+    T \arrow[r, equal]
+        & T \arrow[r, "G"']
+        & \mathfrak M^{\leq A_2}_{g,n}
+    \end{tikzcd}
+\]
+\end{ptcbp}
+\section{Stacks of Maps}
+
+\begin{Ej}[Construct the relative mapping stack]
+\label{thesis-ex:relative-mapping-stack}
+For a target \(X\) and curve class \(\beta\), construct the relative mapping
+stack
+\[
+    \Mor_{\mathfrak M^{\leq A_2}_{g,n}}(\mathcal C,X)_\beta,
+\]
+where \(\mathcal C\) is the universal curve over
+\(\mathfrak M^{\leq A_2}_{g,n}\). Prove algebraicity of the mapping stack
+and identify its universal curve and universal map. Explain precisely how
+the curve-class condition \(\beta\) is imposed.
+\end{Ej}
+
+\begin{Ej}[Define pseudostable maps and prove openness]
+\label{thesis-ex:pseudostable-maps-openness}
+For a pointed map \((C,(p_i),f:C\to X)\), formulate the candidate condition
+\[
+    p_a(Z)+\ell_Z>2
+\]
+for every connected subcurve \(Z\) contracted by \(f\), where \(\ell_Z\)
+counts attachments to the complementary subcurve and markings on \(Z\).
+For an ample line bundle \(H\) on \(X\), prove its equivalence with very
+ampleness of
+\[
+    \bigl(\omega_C(\textstyle\sum_i p_i)\bigr)^{\otimes2}
+      \otimes(f^*H)^{\otimes5},
+\]
+under the stated source hypotheses. Prove that this condition is open in
+families, and denote the resulting candidate stack of pseudostable maps
+by \(\overline{M}^{\ps}_{g,n}(X,\beta)\).
+\end{Ej}
+
+\begin{Ej}[Establish the geometry of the map stack]
+\label{thesis-ex:map-stack-geometry}
+Prove boundedness, finite type, separatedness, and the Deligne--Mumford
+property of \(\overline{M}^{\ps}_{g,n}(X,\beta)\). In particular, analyze
+automorphisms of maps with cuspidal sources.
+\end{Ej}
+
+\section{Obstruction Theory}
+
+\begin{Ej}[Construct the relative perfect obstruction theory]
+\label{thesis-ex:relative-pot}
+Let \(\pi\) be the universal curve projection over
+\(\overline{M}^{\ps}_{g,n}(X,\beta)\), and let \(f\) be the universal map to
+\(X\).
+Construct and verify the morphism
+\[
+    \bigl(R\pi_*f^*T_X\bigr)^\vee
+    \longrightarrow
+    L_{\overline{M}^{\ps}_{g,n}(X,\beta)/\mathfrak M^{\leq A_2}_{g,n}}.
+\]
+Identify the deformation and obstruction spaces with the source fixed,
+and prove perfect amplitude \([-1,0]\). Follow Behrend--Fantechi,
+Proposition~6.2, in its relative form
+\cite{BehrendFantechi}.
+\end{Ej}
+
+\begin{Ej}[Construct global resolutions]
+\label{thesis-ex:global-resolutions}
+Adapt Behrend, Proposition~5 \cite{Behrend}, using
+\[
+    \bigl(\omega_C(\textstyle\sum_i p_i)\bigr)^{\otimes2}
+      \otimes(f^*H)^{\otimes m},\qquad m=5\text{ or }6,
+\]
+to obtain a global two-term locally free resolution of \(R\pi_*f^*T_X\),
+and hence of the relative obstruction complex
+\(\bigl(R\pi_*f^*T_X\bigr)^\vee\). Justify the required uniform twisting
+and base-change statements.
+\end{Ej}
+
+\begin{Ej}[Embed the intrinsic normal cone]
+\label{thesis-ex:intrinsic-normal-cone}
+Construct the relative intrinsic normal cone and the closed immersion
+\[
+    \mathfrak C_{\overline{M}^{\ps}_{g,n}(X,\beta)/\mathfrak M^{\leq A_2}_{g,n}}
+    \hookrightarrow
+    h^1/h^0\!\left(R\pi_*f^*T_X\right).
+\]
+Explain how a global resolution converts this into a cone inside a vector
+bundle.
+\end{Ej}
+
+\section{Virtual Class}
+\begin{Ej}[Finish constructing the virtual fundamental class]
+\label{thesis-ex:virtual-fundamental-class}
+Apply the zero-section Gysin map to define
+\([\overline{M}^{\ps}_{g,n}(X,\beta)]^{\vir}\).
+Prove independence of the chosen resolution and verify that, for
+\(v=(1-g)(\dim X-3)+\int_\beta c_1(T_X)+n\),
+\[
+    [\overline{M}^{\ps}_{g,n}(X,\beta)]^{\vir}
+    \in A_v\bigl(\overline{M}^{\ps}_{g,n}(X,\beta)\bigr).
+\]
+Use Behrend--Fantechi, Sections~5 and~7
+\cite{BehrendFantechi}. Properness is not required for
+this construction.
+\end{Ej}
+
+\begin{Ej}[Construct the absolute obstruction theory]
+\label{thesis-ex:absolute-pot}
+Combine the relative theory with the deformation theory of the source to
+obtain an absolute obstruction complex with a morphism to
+\(L_{\overline{M}^{\ps}_{g,n}(X,\beta)}\).
+Include source automorphisms and deformations, including node and cusp
+smoothing. Prove that its virtual class agrees with the preceding
+relative construction.
+\end{Ej}
+
+\begin{Ej}[Investigate properness]
+\label{thesis-ex:properness}
+Prove the valuative criterion for properness of
+\(\overline{M}^{\ps}_{g,n}(X,\beta)\), allowing the appropriate finite
+base change. If the proposed condition fails to
+give properness, identify the necessary modification. Check that any
+proposed contraction of a source curve permits the map to descend.
+\end{Ej}
+
+\section{Equivariant}
+
+\begin{Ej}[Introduce the torus action]
+\label{thesis-ex:torus-action}
+Assume \(T\) acts on \(X\), choose a \(T\)-linearized ample polarization,
+and prove that postcomposition defines an action on
+\(\overline{M}^{\ps}_{g,n}(X,\beta)\).
+Verify preservation of the curve class and pseudostability condition.
+\end{Ej}
+
+\begin{Ej}[Make the obstruction theory equivariant]
+\label{thesis-ex:equivariant-pot}
+Construct a \(T\)-equivariant absolute perfect obstruction theory,
+including its morphism to \(L_{\overline{M}^{\ps}_{g,n}(X,\beta)}\).
+Establish the equivariant resolutions required by the localization
+theorem to be used.
+\end{Ej}
+
+\begin{Ej}[Determine the actual fixed loci]
+\label{thesis-ex:fixed-loci}
+Describe the connected components \(F\) of
+\(\bigl(\overline{M}^{\ps}_{g,n}(X,\beta)\bigr)^T\). Determine which nodal
+and cuspidal configurations occur, their automorphisms, and their moduli.
+Verify rather than assume a description by decorated graphs.
+\end{Ej}
+
+\begin{Ej}[Construct the fixed virtual classes and virtual normal complexes]
+\label{thesis-ex:virtual-normal-complexes}
+Show that the fixed part of the absolute obstruction complex restricted
+to a fixed component \(F\) induces a perfect obstruction theory on \(F\).
+Writing \(\mathbb E_{\mathrm{abs}}\) for the absolute obstruction complex,
+identify the virtual normal complex
+\[
+    N_F^{\vir}
+    =\left(\mathbb E_{\mathrm{abs}}^\vee|_F\right)^{\mathrm{mov}},
+\]
+and construct its invertible equivariant Euler class in the localized
+coefficient ring.
+\end{Ej}
+
+\begin{Ej}[Verify a precise virtual localization theorem]
+\label{thesis-ex:localization-hypotheses}
+Choose a version of virtual localization and check all its hypotheses,
+including its embedding or resolution requirements. For the original
+Graber--Pandharipande argument, consult Section~3 and Appendix~C
+\cite{GraberPandharipandeVirtualLocalization}.
+\end{Ej}
+
+\begin{Ej}[Apply localization and define the intended invariants]
+\label{thesis-ex:localization-and-invariants}
+For each connected component \(F\) of
+\(\bigl(\overline{M}^{\ps}_{g,n}(X,\beta)\bigr)^T\), let
+\(i_F:F\hookrightarrow\overline{M}^{\ps}_{g,n}(X,\beta)\) be the inclusion.
+Establish
+\[
+    [\overline{M}^{\ps}_{g,n}(X,\beta)]^{\vir}_T
+    =\sum_F
+      (i_F)_*\left(
+        \frac{[F]^{\vir}_T}{e_T(N_F^{\vir})}
+      \right).
+\]
+Choose the insertions and verify properness of the pushforwards needed to
+integrate them. Distinguish ordinary numerical invariants from localized
+equivariant integrals.
+\end{Ej}
+
+\section{A Bit More}
+\begin{Ej}[Investigate the orientation axioms (supplementary)]
+\label{thesis-ex:orientation-axioms}
+Construct the graph-indexed virtual classes and test the analogues of
+Behrend--Manin's product, gluing, forgetting-marking, and contraction
+compatibilities. These are additional structural results, not prerequisites
+for Exercise~\ref{thesis-ex:localization-and-invariants}.
+\end{Ej}
+
+\begin{nonum-Rmk}[Pseudostabilization]
+The pseudostabilization exercise in the annotated Behrend article
+(originally labelled N9) should become an investigation of
+pseudostabilization and its properties: flatness cannot be assumed, and a
+flat pseudostabilization morphism is not required for this localization
+program.
+\end{nonum-Rmk}
+% --- END FA26 THESIS EXERCISE ROADMAP ---
 
 \chapter{Abstracts}
 

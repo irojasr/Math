@@ -1,0 +1,236 @@
+\documentclass[12pt]{exam}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{libertine}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\bmdefine{\ii}{i}
+\bmdefine{\jj}{j}
+\bmdefine{\kk}{k}
+\newcommand{\te}{\theta}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\word}[1]{\quad\text{#1}\quad}
+
+\pgfplotsset{width=10cm,compat=1.9}
+\usepgfplotslibrary{external}
+\tikzexternalize
+\tikzexternaldisable
+
+\newcommand{\class}{Math 261-001}
+\newcommand{\examnum}{Quiz 10 Solutions}
+\newcommand{\examdate}{November 20}
+
+\begin{document}
+\pagestyle{plain}
+\thispagestyle{empty}
+
+\noindent
+\textbf{\class}\\
+\textbf{\examnum}, \textbf{\examdate}
+
+\vspace{8pt}
+\small
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\begin{enumerate}
+
+\item Any equivalent bounds are valid.
+\begin{enumerate}[label=(\alph*)]
+\item The projection is the disk $x^2+y^2\leq 4$.
+\[
+\begin{array}{c@{\qquad}c}
+\text{Cartesian} & \text{Cylindrical}\\[3pt]
+\boxed{\begin{cases}
+-2\leq x\leq 2,\\
+-\sqrt{4-x^2}\leq y\leq \sqrt{4-x^2},\\
+0\leq z\leq 4+x-y.
+\end{cases}}
+&
+\boxed{\begin{cases}
+0\leq \theta\leq 2\pi,\\
+0\leq r\leq 2,\\
+0\leq z\leq 4+r(\cos\theta-\sin\theta).
+\end{cases}}
+\end{array}
+\]
+Since $x\geq-2$ and $y\leq 2$ on the disk, $4+x-y\geq0$.
+Each vertical segment therefore
+runs from $z=0$ to the sloping lid.
+
+\item The cone $z=-r$ meets the sphere where $2r^2=2$, so the rim
+is at $r=1$, $z=-1$.
+
+\noindent
+\begin{minipage}[c]{0.61\linewidth}
+\[
+\begin{array}{c@{\qquad}c}
+\text{Cylindrical} & \text{Spherical}\\[3pt]
+\boxed{\begin{cases}
+0\leq \theta\leq 2\pi,\\
+0\leq r\leq 1,\\
+-\sqrt{2-r^2}\leq z\leq -r.
+\end{cases}}
+&
+\boxed{\begin{cases}
+0\leq \theta\leq 2\pi,\\
+3\pi/4\leq \phi\leq \pi,\\
+0\leq \rho\leq \sqrt{2}.
+\end{cases}}
+\end{array}
+\]
+The solid runs from the lower sphere to the cone. In spherical
+coordinates the cone is $\phi=3\pi/4$.
+The solid lies between that angle and the negative $z$-axis.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.37,>=Stealth,font=\footnotesize]
+  \path[fill=gray!15] (-1,-1)--(0,0)--(1,-1)
+    -- plot[domain=1:-1,samples=65] (\x,{-sqrt(2-(\x)^2)})--cycle;
+  \draw[gray!65,dashed] (0,0) circle[radius={sqrt(2)}];
+  \draw[gray!65,thin,->] (-1.55,0)--(1.57,0) node[right] {$x$};
+  \draw[gray!65,thin,->] (0,-1.49)--(0,1.57) node[above] {$z$};
+  \draw[thick] (-1,-1)--(0,0)--(1,-1);
+  \draw[thick] plot[domain=-1:1,samples=65] (\x,{-sqrt(2-(\x)^2)});
+  \fill (-1,-1) circle (1.25pt) (1,-1) circle (1.25pt);
+  \node[below right] at (1,-1) {$(1,-1)$};
+\end{tikzpicture}
+
+{\footnotesize Cross-section at $y=0$.}
+\end{minipage}
+\end{enumerate}
+
+\bigskip
+\item The answer is $\boxed{4}$.
+
+With $\vec F=(x^2+yz,y^2+xz,z^2+xy)$, the divergence is
+\[
+\nabla\cdot\vec F
+=\frac{\partial}{\partial x}(x^2+yz)
++\frac{\partial}{\partial y}(y^2+xz)
++\frac{\partial}{\partial z}(z^2+xy)
+=2(x+y+z).
+\]
+The first-octant tetrahedron $V$ has the bounds
+\[
+\begin{cases}
+0\leq x\leq 2,\\
+0\leq y\leq 2-x,\\
+0\leq z\leq 2-x-y.
+\end{cases}
+\]
+Since $S$ is the entire outward-oriented boundary of $V$, its flux is
+$\iiint_V 2(x+y+z)\,\dd V$. Permuting $x,y,z$ leaves the tetrahedron
+unchanged, so the three terms have equal integrals. Thus
+\[
+\begin{aligned}
+\iint_S\vec F\cdot\vec N\,\dd\sigma
+&=\int_0^2\int_0^{2-x}\int_0^{2-x-y}6x\,\dd z\,\dd y\,\dd x\\
+&=3\int_0^2 x(2-x)^2\,\dd x
+=3\left[2x^2-\frac{4x^3}{3}+\frac{x^4}{4}\right]_0^2
+=4.
+\end{aligned}
+\]
+
+\newpage
+
+\item The answer is $\boxed{7\pi}$.
+
+Close $S$ with the disk $B$ in the plane $3x+4z=0$ inside the unit
+sphere. This plane passes through the center, so $B$ has radius $1$
+and the enclosed solid is half the unit ball. Above the plane means
+$z\geq -3x/4$, or $3x+4z\geq0$. The outward unit normal to the disk is
+$\vec N_B=(-3,0,-4)/5$. On $B$,
+\[
+\vec F\cdot\vec N_B
+=-\frac{3(x+3)+4(z+4)}5
+=-\frac{(3x+4z)+25}{5}
+=-5.
+\]
+The disk therefore contributes $\Phi_B=-5\pi$.
+
+The divergence is $1+1+1=3$. The divergence theorem gives a closed
+flux of $3(2\pi/3)=2\pi$. Subtracting the disk flux gives
+\[
+\Phi_S=2\pi-(-5\pi)=7\pi.
+\]
+
+\bigskip
+\item The answer is $\boxed{4\pi}$.
+
+\noindent
+\begin{minipage}[c]{0.56\linewidth}
+Write $h(r)=\sqrt{9-8r^2}$. Since $h(1)=1$, add the wall $W$ at $r=1$
+from $z=0$ to $z=1$, and the unit disk $B$ at $z=0$. The solid $V$ has
+cylindrical bounds
+\[
+\begin{cases}
+0\leq\theta\leq2\pi,\\
+0\leq r\leq1,\\
+0\leq z\leq h(r).
+\end{cases}
+\]
+The upward normal on the roof points out of $V$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzpicture}[x=0.93cm,y=0.64cm,>=Stealth,font=\footnotesize]
+  \path[fill=gray!13] (-1,0)--(1,0)--(1,1)
+    -- plot[domain=1:-1,samples=65] (\x,{sqrt(9-8*\x*\x)})--cycle;
+  \draw[gray!65,thin,->] (-1.2,0)--(1.45,0) node[right] {$x$};
+  \draw[gray!65,thin,dashed,->] (0,0)--(0,4.07) node[above] {$z$};
+  \draw[thick] (-1,0)--(1,0);
+  \draw[thick] (-1,0)--(-1,1) (1,0)--(1,1);
+  \draw[very thick]
+    plot[domain=-1:1,samples=65] (\x,{sqrt(9-8*\x*\x)});
+  \node[left] at (-1,1) {$z=1$};
+  \node at (-0.45,1.17) {$V$};
+  \node[right] at (0.69,2.43) {$S$};
+  \node[left] at (0.99,0.58) {$W$};
+  \node[above] at (-0.40,0) {$B$};
+  \draw[thick,->] (0,3)--(0,3.66) node[above left] {$\vec N_S$};
+  \draw[thick,->] (1,0.58)--(1.59,0.58) node[right] {$\vec N_W$};
+  \draw[thick,->] (0.45,0)--(0.45,-0.62) node[below] {$\vec N_B$};
+\end{tikzpicture}
+
+{\footnotesize Cross-section at $y=0$.}
+\end{minipage}
+
+\medskip
+The first two components each contribute $3z^2$ to the divergence,
+and the third contributes $2z-6z^2$. The sum is $2z$. Integrating
+first in $z$ squares $h(r)$, so the square root drops out.
+\[
+\begin{aligned}
+\Phi_S+\Phi_W+\Phi_B
+&=\int_0^{2\pi}\int_0^1\int_0^{h(r)}2z\,r\,\dd z\,\dd r\,\dd\theta\\
+&=2\pi\int_0^1(9-8r^2)\,r\,\dd r
+=2\pi\left[\frac{9r^2}{2}-2r^4\right]_0^1=5\pi.
+\end{aligned}
+\]
+On the unit-radius wall, $\vec N_W=(x,y,0)$ and
+$\vec F\cdot\vec N_W=3z^2(x^2+y^2)=3z^2$. The wall's area element is
+$\dd z\,\dd\theta$, so $\Phi_W=2\pi\int_0^1 3z^2\,\dd z=2\pi$.
+On the floor $\vec N_B=(0,0,-1)$ and $F_3=1$, so $\Phi_B=-\pi$.
+Thus
+\[
+\Phi_S=5\pi-2\pi-(-\pi)=4\pi.
+\]
+
+\end{enumerate}
+\end{document}
