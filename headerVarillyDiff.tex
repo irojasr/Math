@@ -59,6 +59,7 @@
 \usepackage{physics}
 \usepackage{siunitx}
 \usepackage{slashed}
+\usepackage{soul}
 \usepackage{stmaryrd}
 \SetSymbolFont{stmry}{bold}{U}{stmry}{m}{n}
 %\usepackage{subfigure}
@@ -434,8 +435,8 @@
 %\renewcommand\section{\newpage\stdsection}
 
 \newcommand\qedsym{\hfill\ensuremath{\square}}
-% Strike through
-\newcommand{\st}{\sout}
+% Keep the header's ulem strike-through even when soul is loaded.
+\renewcommand{\st}{\sout}
 
 %%%%%%%%% === My T Color Box === %%%%%%%%%%%%%%
 
@@ -1231,5 +1232,64 @@ vice-versa}
   }}
 \DeclareRobustCommand\tph[3]{{\texorpdfstring{#1}{#2}}}
 \def\BState{\State\hskip-\ALG@thistlm}
+
+% === Study annotations (also available inside ptcb and ptcbp) ===
+% \hlblue{A passage with \(x\).}\passagemark\label{passage:example}
+% See passage~\ref{passage:example}. Use \hlcolor{<xcolor color>}{...}
+% for other colors, or \begin{tikzcd}[study diagram] for larger diagrams.
+\colorlet{noteblue}{celesUCR}
+\colorlet{notegreen}{verdeUCR}
+\definecolor{notepink}{HTML}{F07DAA}
+\soulregister\ref7
+
+% SOUL scans inline math using math-shift tokens. Convert the LaTeX
+% delimiters before scanning, without expanding the highlighted text.
+\ExplSyntaxOn
+\tl_new:N \l__varilly_highlight_tl
+\cs_new_protected:Npn \varillyHighlightText #1
+  {
+    \tl_set:Nn \l__varilly_highlight_tl {#1}
+    \tl_replace_all:Nnn \l__varilly_highlight_tl { \( } { $ }
+    \tl_replace_all:Nnn \l__varilly_highlight_tl { \) } { $ }
+    \exp_args:NV \hl \l__varilly_highlight_tl
+  }
+\ExplSyntaxOff
+
+\makeatletter
+\newcommand{\roundedhighlight}[1]{%
+  \begingroup
+  \setuloverlap{2pt}%
+  \def\SOUL@ulunderline##1{{%
+    \setbox\z@\hbox{##1}%
+    \rlap{\SOUL@ulcolor{\tikz[overlay,blend mode=darken]{%
+      \fill[rounded corners=2pt]
+        (-\SOUL@uloverlap,-\SOUL@uldp)
+        rectangle (\dimexpr\wd\z@+\SOUL@uloverlap\relax,\SOUL@ulht);%
+    }}}%
+    \unhcopy\z@
+  }}%
+  \varillyHighlightText{#1}%
+  \endgroup
+}
+\DeclareRobustCommand{\hlcolor}[2]{{\sethlcolor{#1}\roundedhighlight{#2}}}
+\DeclareRobustCommand{\hlblue}[1]{\hlcolor{noteblue}{#1}}
+\DeclareRobustCommand{\hlgreen}[1]{\hlcolor{notegreen}{#1}}
+\DeclareRobustCommand{\hlpink}[1]{\hlcolor{notepink}{#1}}
+\pdfstringdefDisableCommands{%
+  \let\hlcolor\@secondoftwo
+  \let\hlblue\@firstofone
+  \let\hlgreen\@firstofone
+  \let\hlpink\@firstofone
+}
+\newcounter{passage}
+\newcommand{\passagemark}{%
+  \refstepcounter{passage}%
+  \textsuperscript{\normalfont[\thepassage]}%
+}
+\let\notesred\red
+\tikzcdset{study diagram/.style={
+  font=\large, row sep=large, column sep=large,
+  labels={font=\normalsize}, arrows={line width=.6pt}
+}}
 
 \makeatother 

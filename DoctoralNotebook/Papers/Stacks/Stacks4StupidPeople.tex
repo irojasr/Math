@@ -26,53 +26,9 @@
   arrows={line width=.6pt}
 }
 
-% Preserve the shared preamble's strike-through command when loading soul.
-\let\headerst\st
-\let\st\relax
-\usepackage{soul}
-\let\st\headerst
-\soulregister\ref7
-
 % Number this article by sections, without memoir's chapter-zero prefix.
 \counterwithout{section}{chapter}
 \setsecnumdepth{subsection}
-
-% Highlight prose and inline math; the colors stay local to each command.
-% Inside highlights, write inline math as $...$ (or \mbox{\(...\)}).
-\definecolor{noteblue}{HTML}{00C0F3}
-\definecolor{notegreen}{HTML}{6DC067}
-\definecolor{notepink}{HTML}{F07DAA}
-
-% Round each highlight segment and overlap the fills for continuous lines.
-% Darken blending preserves letters where adjacent segments overlap.
-\makeatletter
-\newcommand{\roundedhighlight}[1]{%
-  \begingroup
-  \setuloverlap{2pt}%
-  \def\SOUL@ulunderline##1{{%
-    \setbox\z@\hbox{##1}%
-    \rlap{\SOUL@ulcolor{\tikz[overlay,blend mode=darken]{%
-      \fill[rounded corners=2pt]
-        (-\SOUL@uloverlap,-\SOUL@uldp)
-        rectangle (\dimexpr\wd\z@+\SOUL@uloverlap\relax,\SOUL@ulht);%
-    }}}%
-    \unhcopy\z@
-  }}%
-  \hl{#1}%
-  \endgroup
-}
-\makeatother
-
-\DeclareRobustCommand{\hlblue}[1]{{\sethlcolor{noteblue}\roundedhighlight{#1}}}
-\DeclareRobustCommand{\hlgreen}[1]{{\sethlcolor{notegreen}\roundedhighlight{#1}}}
-\DeclareRobustCommand{\hlpink}[1]{{\sethlcolor{notepink}\roundedhighlight{#1}}}
-
-% After a passage, use \passagemark\label{passage:name}; refer with \ref.
-\newcounter{passage}
-\newcommand{\passagemark}{%
-  \refstepcounter{passage}%
-  \textsuperscript{\normalfont[\thepassage]}%
-}
 
 \hypersetup{
   pdftitle={Stacks for Everybody (Notes)},
@@ -1805,6 +1761,27 @@ In Definition \ref{def:4.4} a representable stack should be one isomorphic to th
 In analogy with the identification of a scheme $S$ with the category $\mathfrak{S}/S$, a stack $X$ ``is'' the collection of all morphisms from any scheme to $X$: the fiber of $X$ over a scheme $S$ is equivalent to the category of morphisms from $S$ to $X$. The big difference with $\mathfrak{S}/S$ is that morphisms are allowed to be isomorphic without being equal. The stack condition ensures that, as in the case of schemes, morphisms can be defined locally and then glued.
 
 The presentation can be used to define geometrical properties of an algebraic stack: e.g., $V_r$ is smooth of dimension $-r^2$ (yes, it's negative) because $p$ is smooth of dimension zero and $p \to V_r$ has relative dimension $r^2$. Of course one has to check that this does not depend on the choice of the presentation. In fact, many of the usual tools of algebraic geometry can be extended to algebraic stacks: coherent and locally free sheaves, cohomology, and even Riemann-Roch theorem and Chow groups. I would like to tell you more, but (to quote a favorite author) my paper reminds me to conclude.
+
+\section{Exercises}
+\label{sec:exercises}
+
+\begin{ptcb}
+    These exercises arose while studying Behrend's article.
+    \begin{enumerate}
+        \item\label{ex:representable-by-algebraic-spaces}
+        Write the complete definition of what it means for a stack
+        \(X\) over \(\mathfrak{S}\) to be \emph{representable by an
+        algebraic space}. Describe the stack associated to an algebraic
+        space and specify the required equivalence over \(\mathfrak{S}\).
+        Compare Definition~\ref{def:4.4} with
+        \S~\ref{sec:strictly-speaking}.
+
+        \item\label{ex:algebraic-spaces-are-dm}
+        Show that every algebraic space, viewed as its associated stack,
+        is Deligne--Mumford. Use the definition by an \'etale presentation
+        in Definition~\ref{def:5.2}.
+    \end{enumerate}
+\end{ptcb}
 
 % --- Source PDF page 11 ---
 

@@ -25,11 +25,11 @@ Let $r=\sqrt{x^2+y^2}$, and let $S$ be the upward-oriented surface
 \[
 z=h(r)=2+4\sin^2(\pi r^2),\qquad 0\le r\le 1.
 \]
-Define
+Let $H(r,z)=ze^{(1-r^2)z^2}$ and define the vector field by
 \[
-E=e^{(1-r^2)z^2}, \qquad A=\bigl(1+2(1-r^2)z^2\bigr)E,\qquad
-\vec F=(xA,\ yA,\ 1+z^2+2z(r^2z^2-1)E).
+\vec F(x,y,z)=\bigl(xH_z,\ yH_z,\ 1+z^2-2H-rH_r\bigr),
 \]
+where $H$, $H_r$, and $H_z$ are evaluated at $(r,z)$.
 Use the divergence theorem to find the exact flux of $\vec F$ through $S$.
 
 \bigskip
@@ -149,17 +149,23 @@ and the disk $B$ at $z=0$. The upward orientation of $S$ is outward from
 the solid. Write $\Phi_S,\Phi_W,\Phi_B$ for the outward fluxes.
 
 \textbf{2. Find the divergence.}
-With $H(r,z)=ze^{(1-r^2)z^2}$ we have $A=H_z$ and $H_r=-2rz^3E$.
-Thus $F_3=1+z^2-2H-rH_r$. For $r>0$, the chain rule gives
+For $r>0$, we have $r_x=x/r$ and $r_y=y/r$. Apply the product
+and chain rules to the first two components.
 \[
 \begin{aligned}
-\partial_x(xA)+\partial_y(yA)&=2A+\frac{x^2+y^2}{r}A_r=2A+rA_r,\\
-\partial_zF_3&=2z-2A-rA_r.
+\partial_x(xH_z)&=H_z+\frac{x^2}{r}\,\partial_r H_z,\\
+\partial_y(yH_z)&=H_z+\frac{y^2}{r}\,\partial_r H_z.
 \end{aligned}
 \]
-Hence $\nabla\cdot\vec F=2z$. This holds on the axis by continuity
-because the field is smooth in Cartesian coordinates. The divergence
-theorem gives
+Their sum is $2H_z+r\,\partial_r H_z$ because $x^2+y^2=r^2$.
+In the third component, $r$ is fixed as $z$ varies, so
+\[
+\partial_z F_3=2z-2H_z-r\,\partial_z H_r.
+\]
+The mixed partials agree, $\partial_r H_z=\partial_z H_r$, so the
+terms involving $H$ cancel and $\nabla\cdot\vec F=2z$. The identity
+extends to the axis by continuity because the field is smooth in
+Cartesian coordinates. The divergence theorem gives
 \[
 \begin{aligned}
 \Phi_S+\Phi_W+\Phi_B
@@ -174,9 +180,10 @@ $\sin^2 u=(1-\cos 2u)/2$ and
 $\sin^4 u=(3-4\cos 2u+\cos 4u)/8$ over $0\le u\le\pi$.
 
 \textbf{3. Subtract the fluxes through the wall and floor.}
-On $W$, we have $r=1$, $A=1$, and $\vec N_W=(x,y,0)$. Therefore
-$\vec F\cdot\vec N_W=x^2+y^2=1$. On $B$, $F_3=1$ and the outward
-normal is $\vec N_B=(0,0,-1)$, so $\vec F\cdot\vec N_B=-1$. Hence
+On $W$, $H(1,z)=z$ gives $H_z(1,z)=1$. The unit normal is
+$\vec N_W=(x,y,0)$, so $\vec F\cdot\vec N_W=x^2+y^2=1$.
+On $B$, $H(r,0)=H_r(r,0)=0$ gives $F_3=1$. The unit normal is
+$\vec N_B=(0,0,-1)$, so $\vec F\cdot\vec N_B=-1$. Hence
 \[
 \Phi_W=\int_0^{2\pi}\int_0^2 1\,\dd z\,\dd\theta=4\pi,\qquad
 \Phi_B=-\int_0^{2\pi}\int_0^1 r\,\dd r\,\dd\theta=-\pi.

@@ -24,11 +24,6 @@
   arrows={line width=.6pt}
 }
 
-\let\headerst\st
-\let\st\relax
-\usepackage{soul}
-\let\st\headerst
-\soulregister\ref7
 \counterwithout{section}{chapter}
 \counterwithout{figure}{chapter}
 \setsecnumdepth{subsection}
@@ -37,33 +32,6 @@
 \makeoddhead{ruled}{\small MMARGS}{}{\small\rightmark}
 \makeevenhead{ruled}{\small MMARGS}{}{\small\rightmark}
 
-\definecolor{noteblue}{HTML}{00C0F3}
-\definecolor{notegreen}{HTML}{6DC067}
-\definecolor{notepink}{HTML}{F07DAA}
-\makeatletter
-\newcommand{\roundedhighlight}[1]{%
-  \begingroup
-  \setuloverlap{2pt}%
-  \def\SOUL@ulunderline##1{{%
-    \setbox\z@\hbox{##1}%
-    \rlap{\SOUL@ulcolor{\tikz[overlay,blend mode=darken]{%
-      \fill[rounded corners=2pt]
-        (-\SOUL@uloverlap,-\SOUL@uldp)
-        rectangle (\dimexpr\wd\z@+\SOUL@uloverlap\relax,\SOUL@ulht);%
-    }}}%
-    \unhcopy\z@
-  }}%
-  \hl{#1}%
-  \endgroup
-}
-\makeatother
-\DeclareRobustCommand{\hlblue}[1]{{\sethlcolor{noteblue}\roundedhighlight{#1}}}
-\DeclareRobustCommand{\hlgreen}[1]{{\sethlcolor{notegreen}\roundedhighlight{#1}}}
-\DeclareRobustCommand{\hlpink}[1]{{\sethlcolor{notepink}\roundedhighlight{#1}}}
-\newcounter{passage}
-\newcommand{\passagemark}{%
-  \refstepcounter{passage}\textsuperscript{\normalfont[\thepassage]}%
-}
 \input{StackDescentDiagrams}
 \hypersetup{
   pdftitle={Stacks: de las familias a los espacios de módulos -- MMARGS, 29 de octubre de 2026},

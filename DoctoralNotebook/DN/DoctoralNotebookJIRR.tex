@@ -102,6 +102,8 @@ Phew it's been a long time
     \item Finish the proof of the Bicanonical equivalence
     \item Finish understanding \(\tau\)-marked graphs.
     \item Finish showing that the scheme \(Z\) satisfies the universal property in the proof that \(M^{\ps}(\tau)\) is DM.
+    \item Finish the proof of equivalence~\eqref{eq:extra-mark-atlas-base-change} by comparing the two fiber products on \(W\)-points over \(T\).
+    \item Prove descent for the relative mapping stack in Exercise~\ref{thesis-ex:relative-mapping-stack-descent}.
 \end{itemize}
 }
 \newpage
@@ -1131,9 +1133,9 @@ Let's go up some dimensions
 
 \section{Integration}
 
-My reference for this definition is Fulton and Pandharipande\cite{FPNotes}.
+My reference for this definition is Fulton and Pandharipande~\cite{FultonPandharipande}.
 
-\begin{Def}[\cite{FPNotes} pg. 2]
+\begin{Def}[{\cite[p.~2 of the preprint]{FultonPandharipande}}]
     For a complete \red{In which sense? Cauchy sequences? Is it a Cauchy space\footnote{\href{https://en.wikipedia.org/wiki/Cauchy_space}{insane (clicky clicky)}}} variety, \(c\in A^\ast(X)\) and \(\bt\in A_k(X)\) then
 
     \[\int_\bt c=\deg(c_k,\bt)\]
@@ -4042,7 +4044,8 @@ However, unlike the case for self-gluing of stable curves, there is no unrestric
 
 \begin{Ex}[Self-gluing need not preserve pseudostability]
 \label{ex:ps-self-gluing-obstruction}
-Let \(S=\operatorname{Spec}\mathbb C\), and consider 
+\red{REVIEW}
+\hlpink{Let \(S=\operatorname{Spec}\mathbb C\), and consider}
 \[
     \tau=\ttt{StableGraph([2,0],[[1],[2,3,4]],[(1,2),(3,4)])}.
 \]
@@ -4197,49 +4200,482 @@ Consider the diagram
 \[
     \begin{tikzcd}[column sep=4em, row sep=large]
     Z_T \arrow[d, "\pi_T"'] \arrow[r, dashed, "\text{represents}"]
-        & S\times_{\mathfrak M^{\leq A_2}_{g,n}} T
+        & U\times_{\mathfrak M^{\leq A_2}_{g,n}} T
             \arrow[d, "\operatorname{pr}_T"']
             \arrow[r, "\operatorname{pr}_S"]
-        & S=\coprod_m U_m \arrow[d, "F"] \\
+        & U=\coprod_m U_m \arrow[d, "F"] \\
     T \arrow[r, equal]
         & T \arrow[r, "G"']
         & \mathfrak M^{\leq A_2}_{g,n}
     \end{tikzcd}
 \]
+Here the map \(F\mid_{U_m}\) is the composition
+\[
+U_m
+\xrightarrow{\ a_m\ }
+\overline{ M}^{\mathrm{ps}}_{g,n+m}
+\lhook\joinrel\longrightarrow
+\mathfrak M^{\leq A_2}_{g,n+m}
+\xrightarrow{\ \text{forget the last }m\text{ marks}\ }
+\mathfrak M^{\leq A_2}_{g,n}.
+\]
+and each \(a_m\) is an étale presentation of \(\ov{M}^{\ps}_{g,n+m}\) for every \(m\). In other words, we have étale presentations
+
+\[
+\begin{aligned}
+a_1 &: U_1 \longrightarrow \overline{M}^{\mathrm{ps}}_{g,n+1},\\
+a_2 &: U_2 \longrightarrow \overline{M}^{\mathrm{ps}}_{g,n+2},\\
+a_3 &: U_3 \longrightarrow \overline{ M}^{\mathrm{ps}}_{g,n+3},\\
+&\ \vdots
+\end{aligned}
+\]
+Take the disjoint union of the \(U_m\) and define \(F\) on each summand by the composite above. We propose that \(F\) is a smooth surjective presentation of \(\mathfrak M^{\leq A_2}_{g,n}\). Presently, we verify that \(F\) is representable, so we must check that
+\[
+    U\times_{\mathfrak M^{\leq A_2}_{g,n}} T\isom\Sch/Z_T,\word{for some scheme}Z_T.
+\]
+We proceed first by doing this for a single \(U_m\) instead of the whole union.\par
+Recall any such morphism \(G:T\to\lie{M}^{\leq A_2}_{g,n}\) has an associated object \(G(\id_T)=(C\to T,\un{p})\) over \(T\), this is an \(n\)-marked curve over \(T\). To add \(m\) more marks consider
+\[
+C^\circ=C^{\mathrm{sm}/T}\setminus\bigcup_{i=1}^n p_i(T).
+\]
+and then remove \(\Delta=\set{p_i=p_j}\) for any \(i<j\). Inside of \(\bigl(C^{\circ}\bigr)^m\less\Delta\) we have the locus of pseudostability, which we'll call \(P_m\), and it's open because of exercise \ref{thesis-ex:pseudostable-curve-locus}. With this consider the diagram
+\[
+    \begin{tikzcd}
+        {U_m\x_{\ov{M}^{\ps}_{g,n+m}}P_m} \arrow[d, "\pr_{P_m}"'] \arrow[r] & U_m \arrow[d, "a_m"] \\
+        P_m \arrow[r, "b_m"'] & {\ov{M}^{\ps}_{g,n+m}}
+    \end{tikzcd}
+\]
+Here \(b_m\) classifies the family with its \(n+m\) marks. Base change of \(a_m\) gives an algebraic space over \(P_m\), and gives a scheme when \(P_m\) is a scheme and \(a_m\) is scheme-representable. It remains to identify the fiber products
+\begin{equation}\label{eq:extra-mark-atlas-base-change}
+    U_m\x_{\mathfrak M^{\leq A_2}_{g,n}}T
+    \simeq U_m\x_{\ov{M}^{\ps}_{g,n+m}}P_m .
+\end{equation}
+\red{FINISH}.
 \end{ptcbp}
+
+It is at this point that Behrend \cite{Behrend} introduces the notion of \(\tau^s\), the stabilization of \(\tau\). What follows is the result that \(s:\lie{M}(\tau)\to\ov{M}(\tau^s)\) is a flat morphism. 
+At this point, we have not established such an analogue of a pseudostabilization morphism which might be flat. \red{TODO}.
+
 \section{Stacks of Maps}
 
 \begin{Ej}[Construct the relative mapping stack]
 \label{thesis-ex:relative-mapping-stack}
-For a target \(X\) and curve class \(\beta\), construct the relative mapping
-stack
-\[
-    \Mor_{\mathfrak M^{\leq A_2}_{g,n}}(\mathcal C,X)_\beta,
-\]
-where \(\mathcal C\) is the universal curve over
-\(\mathfrak M^{\leq A_2}_{g,n}\). Prove algebraicity of the mapping stack
-and identify its universal curve and universal map. Explain precisely how
-the curve-class condition \(\beta\) is imposed.
+Let \(X\) be a smooth projective variety over \(\mathbb C\), and let
+\(\beta\in H_2(X,\mathbb Z)\). Let \(\mathcal C\to
+\lie{M}^{\leq A_2}_{g,n}\) be the universal prepseudostable curve.
+
+\begin{enumerate}
+    \item Define the relative mapping stack
+    \(\Mor_{\lie{M}^{\leq A_2}_{g,n}}(\mathcal C,X)\)
+    by describing its objects over a scheme \(S\) and their morphisms.
+
+    \item Prove that the morphism forgetting the map and retaining
+    the marked source:
+    \[
+        \Mor_{\lie{M}^{\leq A_2}_{g,n}}(\mathcal C,X)\to \lie{M}^{\leq A_2}_{g,n},\quad (C,\un p,f)\mapsto (C,\un p)
+    \]
+    is representable by algebraic spaces. Deduce that the relative mapping stack is algebraic.
+
+    \item Following \cite[Definition~24.0.4]{BigMirrorSymmetryBook}, we will say a map
+\(f:C\to X\) from a complex prepseudostable curve represents \(\beta\)
+if \(f_*[C]=\beta\). Show that the maps representing \(\beta\) form an
+    open-and-closed substack, denoted by
+    \[
+        \lie{M}^{\leq A_2}_{g,n}(X,\beta)
+        = \Mor_{\lie{M}^{\leq A_2}_{g,n}}(\mathcal C,X)_\beta.
+    \]
+
+    \item Identify the universal curve over
+    \(\lie{M}^{\leq A_2}_{g,n}(X,\beta)\) and its universal map to \(X\).
+\end{enumerate}
 \end{Ej}
+
+\begin{Def}[The Stack of Morphisms]
+    To define the stack \(\Mor_{\lie{M}^{\leq A_2}_{g,n}}(\cC,X)\), we define its
+    \begin{itemize}
+        \item \textbf{objects} as \((C,\un{p},f:C\to X)\) where \((C,\un{p})\) is a prepseudostable curve and \(f\) is any morphism.
+        \item The data of a \textbf{morphism} over \(u:T'\to T\) is encoded in the following diagram:
+        \[
+            \begin{tikzcd}[row sep=1.4em, column sep=2.8em]
+            C' \simeq C \times_T T'
+                \arrow[rr, "f'=f\circ h"]
+                \arrow[dr, "h"]
+                \arrow[dd, "\pi'=\operatorname{pr}_{T'}"']
+                & & X \\
+            & C \arrow[ur, "f"']
+                \arrow[dd, "\pi"]
+                \arrow[dl, phantom,
+  "{\tikz[baseline=-.4ex, yslant=-.45]{
+    \draw[line width=.45pt]
+      (0,0) -- (1.4ex,0) -- (1.4ex,1.4ex) -- (0,1.4ex) -- cycle;
+  }}" description]
+                & \\
+            T' \arrow[dr, "u"'] & & \\
+            & T &
+            \end{tikzcd}
+        \]
+    \end{itemize}
+\end{Def}
+
+\begin{Ej}\label{thesis-ex:relative-mapping-stack-descent}
+    By virtue of \(\lie{M}_{g,n}^{\leq A_2}\) already being a stack, verify that the relative mapping stack is indeed a stack as well. \red{TODO}
+\end{Ej}
+
+\begin{Prop}
+    The morphism
+     \[
+        \Mor_{\lie{M}^{\leq A_2}_{g,n}}(\mathcal C,X)\to \lie{M}^{\leq A_2}_{g,n},\quad (C,\un p,f)\mapsto (C,\un p)
+    \]
+    forgetting the map and retaining the source curve is representable by algebraic spaces.
+\end{Prop}
+
+\begin{ptcbp}
+    We have to show that for any scheme \(T\) and any map 
+    \[
+        G:T\to \lie{M}^{\leq A_2}_{g,n},
+    \]
+    the fiber product in the following diagram:
+    \[
+        \begin{tikzcd}
+            {T\x_{\lie{M}^{\leq A_2}_{g,n}}\Mor_{\lie{M}^{\leq A_2}_{g,n}}(\cC,X)} \arrow[d] \arrow[r] & {\Mor_{\lie{M}^{\leq A_2}_{g,n}}(\cC,X)} \arrow[d] \\
+            T \arrow[r,"G"']                                                                                & {\lie{M}^{\leq A_2}_{g,n}}                        
+        \end{tikzcd}
+    \]
+    is represented by an algebraic space over \(T\). In other words, we
+    must find an algebraic space \(Z_T\to T\) and an equivalence of stacks
+    over \((\Sch/T)_{\mathrm{fppf}}\)
+    \[
+        T\x_{\lie{M}^{\leq A_2}_{g,n}}
+        \Mor_{\lie{M}^{\leq A_2}_{g,n}}(\cC,X)
+        \;\simeq\; S_{Z_T}.
+    \]
+    Here \(S_{Z_T}\) denotes the stack associated to the sheaf
+    \[
+        h_{Z_T}:\qquad W\mapsto\Hom_T(W,Z_T)
+    \]
+
+    To that effect consider \((C_T\to T,\un{p})\) the curve associated to \(G\), \(G(\id_T)\).
+    We claim that the required algebraic space is
+    \[
+        Z_T=\operatorname{Mor}_T(C_T,X\times_{\mathbb C}T).
+    \]
+    An object of \(S_{{Z_T}}\) is \((w,z)\) with
+    \[
+    \begin{cases}
+        w:W\to T,\quad\text{a }T-\text{scheme}\\
+        z:W\to Z_T,\quad\text{a }T-\text{map}.
+    \end{cases}
+    \]
+    The \(T\)-scheme gives us a curve via pullback through \(w\):
+    \[
+    \begin{tikzcd}
+        C_W=w^{\ast}C_T \arrow[d] \arrow[r] & C_T \arrow[d] \\
+        W \arrow[r, "w"']                   & T            
+    \end{tikzcd}
+    \]
+    whereas the map \(z\) gives us via \(\Mor_T(C_T,X\x_{\bC}T)\) a corresponding map:
+    \[
+        \tilde{f}_z:C_W\to X\x_{\bC}W
+    \]
+    from here, call \(g=\pr_X\tilde{f}_z\). The triple \((C_W,g,\id_{C_W})\) is the corresponding element of fiber product \emph{over our} \(T\)-scheme \(w:W\to T\).\par
+    Suppose we're now given \((D,f,\al)\) where
+    \[
+        f:D\to X,\word{and}\al:C_W\xrightarrow{\sim}D.
+    \] 
+    In this case we call \(g=f\al\) and pairing it with the structure map \(\pi_W:C_W\to W\) we get 
+    \[
+        (g,\pi_W):C_W\to X\x_{\bC}W.
+    \]
+    \tcbline 
+    The explicit correspondence is the natural bijection supplied by the relative \(\Mor\) functor:
+    \[
+        \operatorname{Hom}_T(W,Z_T)
+        \;\cong\;
+        \operatorname{Hom}_W(C_W,X\times_{\mathbb C}W).
+    \]
+    \tcbline
+    This now determines \(z_g:W\to Z_T\) so that the other direction sends \((D,f,\al)\) to \((w,z_g)\).\par
+    This is indeed an equivalence of categories which respects pullback compatibility. 
+\end{ptcbp}
+
+The remainder of the proof entails verifying that the assignments are quasi-inverses of one another on each fiber and checking compatibility with pullbacks.
+
+\begin{Ej}
+    Verify the \emph{round trip} both ways. Start with \((w,z)\) and check that you recover the same pair. Then start with \((D,f,\al)\), identify the canonical isomorphism from the recovered triple to the original one, and check that it is natural in the triple.\par
+    Now take a morphism \(u:W'\to W\) over \(T\). Starting with \((D,f,\al)\), first form \(g=f\circ\al\) and pull it back to \(C_{W'}\). Then do it in the other order by pulling the triple back to \(W'\) first and forming its map to \(X\). Show that you get the same map \(C_{W'}\to X\) both ways. Check compatibility with identity maps and with two successive base changes.
+\end{Ej}
+
+The forgetful morphism is therefore representable by algebraic spaces. Since the stack of source curves is algebraic, the following lemma gives the algebraicity of the mapping stack.
+
+\begin{Lem}[{\cite[Lemma~94.15.4, \href{https://stacks.math.columbia.edu/tag/05UM}{Tag 05UM}]{StacksProject}}]
+    Let \(S\) be a scheme contained in \(\Sch_{\text{fppf}}\). Let \(X\to Y\) be a morphism of stacks in groupoids over \((\Sch/S)_{\text{fppf}}\). Assume that
+    \begin{enumerate}
+        \item \(X\to Y\) is representable by algebraic spaces, and
+        \item \(Y\) is an algebraic stack over \(S\).
+    \end{enumerate}
+    Then \(X\) is an algebraic stack over \(S\).
+\end{Lem}
+
+Now intuitively for part (c), if we have a family of maps parametrized by \(T\), we want to show that the class of the image remains constant as we move in a connected component of \(T\). Once we know that, the locus with class \(\bt\) is open and its complement is open for the same reason.
+
+\begin{Ej}[The locus of maps representing \(\beta\)]
+    Prove part (c) of Exercise~\ref{thesis-ex:relative-mapping-stack}.
+    \begin{enumerate}
+        \item On a finite-type complex chart \(T\) with family \((C\to T,\un{p},f)\), show that \((f_t)_*[C_t]\in H_2(X,\mathbb Z)\) is constant on the complex points of each connected component of \(T\).
+        \item Let \(T_\beta\) be the union of the components with class \(\beta\). Show that \(T_\beta\) and its complement are open. Check that these loci agree on chart overlaps and deduce that the class-\(\beta\) substack is open and closed.
+    \end{enumerate}
+\end{Ej}
+
+\subsection{The Universal Curve and the Universal Map}
+
+Intuitively over a point of \(\lie{M}_{g,n}^{\leq A_2}(X,\bt)\) parametrizing \((C,\un{p},\mu)\), we expect to see the curve as the fiber. This information can be made more precise:
+A geometric point \(t\in\lie{M}_{g,n}^{\leq A_2}(X,\bt)\) downstairs specifies the isomorphism class of \((C_t,\un{p},f_t)\). The fiber over \(t\) is the curve \(C_t\) with its markings coming from the sections and the restriction of the universal map to such fiber is \(f_t\).\par
+To describe the universal curve and the universal map, we consider what happens with a geometric point \(q\). Such a point must land in a particular fiber \(q\in C_t\) over some \(t\). It could very well be that \(q\) lands into a mark, a node or a cusp. Then 
+\[
+\pi:\cU_{g,n}^{\leq A_2}(X,\bt)\to\lie{M}_{g,n}^{\leq A_2}(X,\bt)
+\]
+forgets \(q\) and returns the isomorphism class of the corresponding fiber. On the other hand the universal map asks \(q\) about its fiber's map and sends it to \(X\) via that map:
+\[
+f:\cU_{g,n}^{\leq A_2}(X,\bt)\to X,\quad q\mapsto f_t(q),\word{for}q\in C_t.
+\]
+At the level of geometric points we can visualize the action of the universal curve and map as follows:
+
+\begin{center}
+\begin{minipage}[c]{.55\linewidth}
+\centering
+\begin{tikzpicture}[
+    font=\small, line width=.75pt, line cap=round, line join=round,
+    map/.style={-{Stealth[length=5pt]}},
+    fiber/.style={celesUCR!75!azulUCR, line width=1.2pt},
+    point/.style={orange!80!red}
+]
+    % The family, with two of its marked sections.
+    \draw (0,3) .. controls (.55,3.12) and (.95,3.18) .. (1.24,2.87)
+        .. controls (1.47,2.61) and (1.69,2.52) .. (2.06,2.59)
+        .. controls (2.28,2.63) and (2.51,2.76) .. (2.74,2.85)
+        -- (2.74,1.63)
+        .. controls (2.51,1.54) and (2.28,1.41) .. (2.06,1.37)
+        .. controls (1.69,1.30) and (1.47,1.39) .. (1.24,1.65)
+        .. controls (.95,1.96) and (.55,1.90) .. (0,1.78) -- cycle;
+    \draw[dashed] (0,2.65) node[left] {\(p_1\)}
+        .. controls (1.32,2.91) and (1.21,1.66) .. (2.74,2.62);
+    \draw[dashed] (0,2.05) node[left] {\(p_2\)}
+        .. controls (1.12,2.27) and (1.48,1.28) .. (2.74,1.91);
+    \draw[fiber] (2.06,2.59) .. controls (1.88,2.38) and (2.27,2.18) .. (2.06,2.00)
+        .. controls (1.87,1.83) and (2.19,1.56) .. (2.06,1.37);
+    \node[above,celesUCR!65!azulUCR] at (2.06,2.72) {\(C_t\)};
+    \fill[point] (2.06,2.00) circle (2pt) node[right] {\(q\)};
+
+    % The projection to the base and evaluation in the target.
+    \draw[map] (2.06,1.22) -- (2.06,.47) node[midway,left] {\(\pi\)};
+    \draw (.27,.32) .. controls (1.13,.49) and (1.50,.12) .. (.98,-.06)
+        .. controls (.51,-.27) and (.60,.00) .. (1.10,.14)
+        .. controls (1.49,.25) and (1.75,.30) .. (2.06,.34)
+        .. controls (2.24,.37) and (2.46,.39) .. (2.61,.40);
+    \fill[celesUCR!75!azulUCR] (2.06,.34) circle (2pt) node[below] {\(t\)};
+    \draw[map] (2.92,2.21) -- (3.73,2.21) node[midway,above] {\(f\)};
+    \begin{scope}[shift={(4.81,2.21)},rotate=16]
+        \draw (0,0) ellipse [x radius=.94,y radius=.47];
+        \draw (-.94,0) .. controls (-.47,-.40) and (.49,-.36) .. (.94,0);
+        \draw[dashed] (-.94,0) .. controls (-.43,.20) and (.47,.20) .. (.94,0);
+    \end{scope}
+    \node at (4.81,2.99) {\(X\)};
+    \draw[point,thin] (4.52,2.25) -- (4.69,1.60) node[below] {\(f_t(q)\)};
+    \fill[point] (4.52,2.25) circle (2pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\(\begin{tikzcd}[column sep=1.4em,row sep=2.5em]
+    \cU_{g,n}^{\leq A_2}(X,\bt) \arrow[r,"f"] \arrow[d,"\pi"']
+        & X \\
+    \lie{M}_{g,n}^{\leq A_2}(X,\bt) &
+\end{tikzcd}\)
+\end{minipage}
+\end{center}
+The property to recover is that given family of maps 
+\[
+(\pi_T:C_T\to T,\un{p},f_T)\word{of class}\bt,
+\]
+and \(\vf:T\to\lie{M}_{g,n}^{\leq A_2}(X,\bt)\) its classifying map, we may pull back the universal marked curve along \(\vf\). This recovers the marked curve over \(T\) via the canonical isomorphism
+\[
+    C_T \isom T\x_{\lie{M}_{g,n}^{\leq A_2}(X,\bt)}\cU_{g,n}^{\leq A_2}(X,\bt).
+\]
+Under this identification, \(\bar{\vf}\) is the projection to the universal curve and \(f_T=f\circ\bar{\vf}\). The lower square is \(2\)-cartesian.
+\[
+\begin{tikzcd}[row sep=1.1em, column sep=2.2em]
+    C_T
+        \arrow[rr,"f_T=f\circ\bar{\vf}"]
+        \arrow[dr,"\bar{\vf}"']
+        \arrow[dd,"\pi_T"']
+        & & X \\
+    & \cU_{g,n}^{\leq A_2}(X,\bt)
+        \arrow[ur,"f"']
+        \arrow[dd,"\pi"]
+        \arrow[dl,phantom,
+          "{\tikz[baseline=-.4ex,yslant=-.45]{\draw[line width=.45pt]
+             (0,0) rectangle (1.4ex,1.4ex);}}" description]
+        & \\
+    T \arrow[dr,"\vf"'] & & \\
+    & \lie{M}_{g,n}^{\leq A_2}(X,\bt) &
+\end{tikzcd}
+\]
+
 
 \begin{Ej}[Define pseudostable maps and prove openness]
 \label{thesis-ex:pseudostable-maps-openness}
-For a pointed map \((C,(p_i),f:C\to X)\), formulate the candidate condition
+Use the fixed-class mapping stack of Exercise~\ref{thesis-ex:relative-mapping-stack}.
+\begin{enumerate}
+    \item Define a map to be pseudostable following \cite[Definition~24.0.3.]{BigMirrorSymmetryBook}.
+    \item Show that the inclusion
+    \[
+        \overline{M}^{\ps}_{g,n}(X,\beta)\hookrightarrow
+        \lie{M}^{\leq A_2}_{g,n}(X,\beta)
+    \]
+    is an open immersion, as in \cite[Proposition~4]{Behrend} for stable maps.
+\end{enumerate}
+\end{Ej}
+
+
+\begin{Def}\label{def:ps-map-component-test}
+Let \(X\) be a nonsingular projective variety over \(\mathbb C\), and let
 \[
-    p_a(Z)+\ell_Z>2
-\]
-for every connected subcurve \(Z\) contracted by \(f\), where \(\ell_Z\)
-counts attachments to the complementary subcurve and markings on \(Z\).
-For an ample line bundle \(H\) on \(X\), prove its equivalence with very
-ampleness of
+f:(C,p_1,\ldots,p_n)\to X
+\] 
+be a map from a prepseudostable pointed curve. We say \(f\) is a \term{pseudostable map} if the following conditions hold for components mapping to points:
+\begin{center}
+    \begin{tabular}{@{}cc@{}}
+        \toprule
+        Genus of contracted component & Minimum special points \\
+        \midrule
+        \(0\)     & \(3\) \\
+        \(1\)     & \(2\) \\
+        \(2\)     & \(1\) \\
+        \(\ge 3\) & \(0\) \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+For a family of maps, the condition is imposed on every geometric fiber. Additionally we will say a pseudostable map represents a class \(\bt\in H_2(X,\bZ)\) if \(f_\ast[C]=\bt\). We denote the space of pseudostable maps from \((g,n)\)--prepseudostable curves representing \(\bt\) as \(\ov{M}_{g,n}^{\ps}(X,\bt)\).
+\end{Def}
+
+
+
+
+\begin{Ej}[Bicanonical criterion for maps]
+\label{thesis-ex:ps-map-bicanonical}
+Let \(H\) be an ample line bundle on \(X\). Prove that a geometric fiber
+\(f:(C,\un{p})\to X\) satisfies the connected-subcurve condition of
+Exercise~\ref{thesis-ex:pseudostable-maps-openness} if and only if
 \[
     \bigl(\omega_C(\textstyle\sum_i p_i)\bigr)^{\otimes2}
-      \otimes(f^*H)^{\otimes5},
+        \otimes(f^*H)^{\otimes5}
 \]
-under the stated source hypotheses. Prove that this condition is open in
-families, and denote the resulting candidate stack of pseudostable maps
-by \(\overline{M}^{\ps}_{g,n}(X,\beta)\).
+is very ample.
 \end{Ej}
+
+The model for the following definition is the component test for ordinary stable
+maps in \cite[Definition~24.0.3, p.~501]{BigMirrorSymmetryBook}. In the nodal
+setting that book counts marked points and branches of nodes on the
+normalization \cite[Definition~23.4.1, p.~497]{BigMirrorSymmetryBook}.
+
+For ordinary stable maps, \hlpink{Fulton--Pandharipande} give a relative
+ampleness criterion \cite[\S1.1, p.~11 of the preprint]{FultonPandharipande}.
+Let \(\pi:C\to S\) be a flat projective family of pointed nodal curves,
+\(D=\sum_i p_i(S)\) its marking divisor, and \(f:C\to\mathbb P^r\) a map.
+The family of maps is stable if and only if
+\[
+    \omega_{C/S}(D)\otimes f^*\mathcal O_{\mathbb P^r}(3)
+    \quad\text{is \(\pi\)-relatively ample.}
+\]
+
+\begin{Ex}[A constant map in genus two]\label{ex:ps-map-theta}
+Let \(C\) consist of two unmarked copies of \(\mathbb P^1\) meeting at three
+nodes, and let \(f\) be constant. Each component has three attachments, so
+the map satisfies Definition~\ref{def:ps-map-component-test}. The whole curve
+has \(p_a(C)=3-2+1=2\) and \(\ell_C=0\), so it fails the connected-subcurve
+test in Exercise~\ref{thesis-ex:pseudostable-maps-openness}.
+
+Here \(f^*H\) is trivial and \(\omega_C\) restricts to
+\(\mathcal O_{\mathbb P^1}(1)\) on each component. Thus
+\(\deg(\omega_C^{\otimes 2})=4\), and Riemann--Roch and duality give
+\(h^0(C,\omega_C^{\otimes 2})=3\), since \(H^0(C,\omega_C^{-1})=0\).
+Very ampleness would embed \(C\) as a plane quartic, whose arithmetic genus
+is three. This also gives a failure of openness for the componentwise rule:
+smooth \(C\) while keeping the map constant. The smooth unmarked genus-two
+fiber fails the genus-two row of the table
+\cite[proof of Lemma~109.17.1, \href{https://stacks.math.columbia.edu/tag/0E86}{Tag 0E86}]{StacksProject}.
+\end{Ex}
+
+\begin{Th}[Bicanonical criterion on a geometric fiber]
+Let \(f:(C,p_1,\ldots,p_n)\to X\) be a map as above on a geometric fiber.
+Put \(D=\sum_i p_i\) and let \(H\)
+be an ample line bundle on \(X\). Then
+\[
+    L=\bigl(\omega_C(D)\bigr)^{\otimes 2}\otimes(f^*H)^{\otimes 5}
+\]
+is very ample if and only if \(p_a(Z)+\ell_Z>2\) for every connected
+reduced subcurve \(Z\) contracted by \(f\), including \(Z=C\) for a constant map.
+\end{Th}
+
+\begin{ptcbp}
+For a connected subcurve \(Z\), let \(A_Z\) be the divisor on \(Z\) of
+markings and attachments to its complement. Each attachment is a smooth
+point on \(Z\) and a node on \(C\). Thus \(\deg A_Z=\ell_Z\) and
+\(\omega_C(D)|_Z\simeq\omega_Z(A_Z)\) by adjunction at the attaching nodes. Hence
+\[
+    \deg L|_Z=4p_a(Z)-4+2\ell_Z+5\deg(f^*H|_Z).
+\]
+If \(f|_Z\) is nonconstant, the last degree is at least one. If \(f|_Z\) is
+constant, the numerical hypothesis gives \(p_a(Z)+\ell_Z\geq 3\).
+In either case \(\deg L|_Z\geq 2p_a(Z)+1\). Summing over connected
+components gives the bound for disconnected subcurves as well, so the curve
+embedding theorem gives very ampleness \cite[Theorem~1.1]{CataneseFranciosiHulekReid}.
+
+Conversely, if \(L\) is very ample, its restriction to any contracted \(Z\)
+is very ample and is isomorphic to \(\omega_Z(A_Z)^{\otimes 2}\).
+In particular \(\omega_Z(A_Z)\) has positive degree on every component.
+Duality gives \(H^1(Z,L|_Z)=0\), since
+\(\omega_Z\otimes(L|_Z)^{-1}\simeq\omega_Z(A_Z)^{-1}(-A_Z)\)
+has negative degree on every component. If \(p_a(Z)+\ell_Z\leq2\), the
+degree formula gives nonpositive degree except for
+\((p_a(Z),\ell_Z)=(1,1)\) or \((2,0)\). In the first case Riemann--Roch
+gives two sections in degree two, which would embed a genus-one curve in
+\(\mathbb P^1\). In the second case it gives three sections in degree four,
+which would embed a genus-two curve as a plane quartic. Both are impossible.
+\end{ptcbp}
+
+\begin{Rmk}
+Example~\ref{ex:ps-map-theta} is the only geometric case in which the two
+numerical tests differ under our counting convention. Indeed, if the
+component test holds, a connected contracted \(Z\) with \(k\) components satisfies
+\[
+    2p_a(Z)-2+\ell_Z
+    =\sum_{E\subseteq Z}\bigl(2p_a(E)-2+\ell_E\bigr)\geq k,
+\]
+where the sum is over its irreducible components. Each internal node joining
+two components contributes two attachments in the sum. A failure of the
+subcurve test requires \(k\geq2\) and \(p_a(Z)+\ell_Z\leq2\). The displayed
+inequality then forces \(k=p_a(Z)=2\) and \(\ell_Z=0\), so \(Z=C\), the
+map is constant, and there are no markings. Both summands must equal one.
+The table forces both components to have genus zero and three attachments.
+\end{Rmk}
+
+For a flat projective family of prepseudostable curves over a locally
+Noetherian complex scheme \(S\), put \(D=\sum_i p_i(S)\) and
+\[
+    L_S=\bigl(\omega_{C/S}(D)\bigr)^{\otimes2}\otimes(f^*H)^{\otimes5}.
+\]
+The connected-subcurve test on every geometric fiber is equivalent to
+relative very ampleness of \(L_S\) over \(S\). Indeed, the degree bound in
+the proof also gives \(H^1(C_s,L_s)=0\) on those fibers
+\cite[Lemma~53.22.6, with empty vanishing subscheme]{StacksProject}.
+Cohomology and base change then identifies the fibers of the vector bundle
+\(\pi_*L_S\) with the complete spaces of sections. Evaluation is surjective
+by Nakayama's lemma. The induced proper map to \(\mathbb P_S(\pi_*L_S)\)
+is a closed immersion: it is finite by fiberwise quasi-finiteness and
+properness, and its map on structure sheaves is surjective by the fiberwise
+embeddings and Nakayama's lemma. Conversely, a relative embedding restricts
+to an embedding on every geometric fiber.
 
 \begin{Ej}[Establish the geometry of the map stack]
 \label{thesis-ex:map-stack-geometry}
